@@ -35,6 +35,30 @@ function parseSettings(input: unknown): Settings {
   };
 }
 
+/** Rebuilds a move from its known fields, so nothing else from the request is checked or saved. */
+function parseAction(input: unknown): Action {
+  const a = (input ?? {}) as Record<string, unknown>;
+  const id = (field: string) => {
+    const value = a[field];
+    if (typeof value !== 'string' || !value) throw bad(`${field} is required.`);
+    return value;
+  };
+  switch (a.type) {
+    case 'OPEN':
+      return { type: a.type, giftId: id('giftId'), name: text(a.name, 'Gift name', 60), categoryId: id('categoryId') };
+    case 'STEAL':
+    case 'SWAP':
+      return { type: a.type, giftId: id('giftId') };
+    case 'SKIP_PLAYER':
+      return { type: a.type, playerId: id('playerId') };
+    case 'KEEP':
+    case 'END_GAME':
+      return { type: a.type };
+    default:
+      throw bad('Unknown move.');
+  }
+}
+
 interface EventRow { name: string; settings_json: string; status: Status; theme: ThemeId }
 interface OverrideRow { gift_id: string; name: string | null; category_id: string | null }
 
@@ -161,8 +185,8 @@ export class Store {
 
   act(body: any) {
     const game = this.requireGame();
-    const action = body as Action;
-    applyAction(game, action ?? ({} as Action)); // throws if illegal
+    const action = parseAction(body);
+    applyAction(game, action); // throws if illegal
     if (action.type === 'OPEN' && !this.categories().some((c) => c.id === action.categoryId)) {
       throw bad('No such category.');
     }

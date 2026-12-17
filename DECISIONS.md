@@ -12,6 +12,7 @@ Choices made where PLAN.md was silent or ambiguous.
 - `history` has `swap`, `keep`, `skip` and `end` entries as well as `open` and `steal`.
 
 ## Server
+- Moves are rebuilt from their known fields before they are checked and saved. Gift names are trimmed and cut to 60 characters, like player names.
 - Writes must be sent as `application/json` (415 otherwise). This forces a browser preflight, so other websites cannot send moves to the game.
 - `lastAction` describes the newest move. The admin reads it just before Whoops to word the "Undid:" toast.
 - Gift edits are only allowed on opened gifts. Opening a gift clears any older edit for that number, so a name from an undone open cannot reappear.

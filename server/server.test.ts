@@ -199,4 +199,33 @@ describe('server', () => {
     });
     expect(res.status).toBe(200);
   });
+
+  const storedActions = () => {
+    const db = new DatabaseSync(join(dir, 'game.db'));
+    const rows = db.prepare('SELECT payload_json FROM actions ORDER BY seq').all() as { payload_json: string }[];
+    db.close();
+    return rows.map((r) => JSON.parse(r.payload_json));
+  };
+
+  it('stores only the fields a move needs, with the gift name trimmed to 60 characters', async () => {
+    await startGame();
+    const long = '  ' + 'x'.repeat(100) + '  ';
+    expect((await call('POST', '/api/actions', { ...open('g1', 'c1', long), evil: '<script>', extra: { a: 1 } })).status).toBe(200);
+    expect((await call('POST', '/api/actions', { type: 'STEAL', giftId: 'g1', junk: true })).status).toBe(200);
+    expect(storedActions()).toEqual([
+      { type: 'OPEN', giftId: 'g1', name: 'x'.repeat(60), categoryId: 'c1' },
+      { type: 'STEAL', giftId: 'g1' },
+    ]);
+    expect((await state()).game!.gifts.g1.name).toBe('x'.repeat(60));
+  });
+
+  it('rejects malformed moves with 400', async () => {
+    await startGame();
+    for (const body of [[], 'OPEN', { type: 'DANCE' }, { type: 'STEAL' }, { type: 'STEAL', giftId: 7 },
+      { type: 'SKIP_PLAYER' }, open('g1', 'c1', '   ')]) {
+      const res = await call('POST', '/api/actions', body);
+      expect(res.status).toBe(400);
+    }
+    expect(storedActions()).toEqual([]);
+  });
 });
