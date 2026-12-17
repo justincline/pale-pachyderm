@@ -2,102 +2,54 @@ import Logo from '../components/Logo';
 import type { CSSProperties } from 'react';
 import { describeEntry, giftName, playerName } from '../../shared/describe';
 import type { BroadcastPayload } from '../../shared/types';
-import GiftCard from '../components/GiftCard';
 import Leaderboard from '../components/Leaderboard';
+import TagWall from '../components/TagWall';
 import { useFit } from './useFit';
 import { useSounds } from './useSounds';
 
 const SOUND_LABELS = { off: '🔇 Sound off', on: '🔊 Sound on', blocked: '🔇 Tap for sound' };
 
-const BADGES = { locked: '🔒 Locked', noStealBack: '🚫 No steal-back', chainLimit: '✋ No more steals this turn', own: '' };
-
-function Board({ data }: { data: BroadcastPayload }) {
+function Feed({ data, skip }: { data: BroadcastPayload; skip?: number }) {
   const game = data.game!;
-  const moves = data.validMoves!;
-  const ref = useFit<HTMLDivElement>();
-  const last = game.history.at(-1);
-  // The newest history length is part of the key so a repeat effect on the same gift replays.
-  const effect = (giftId: string) => {
-    if (!last || !('giftId' in last) || last.giftId !== giftId) return undefined;
-    if (last.kind === 'open') return 'flip';
-    if (last.kind === 'steal' || last.kind === 'swap') return last.lockedNow ? 'snap' : 'pulse';
-    return undefined;
-  };
-  const card = (giftId: string, badge?: string, off?: boolean) => (
-    <GiftCard key={effect(giftId) ? `${giftId}-${game.history.length}` : giftId} data={data} giftId={giftId}
-      badge={badge} off={off} effect={effect(giftId)} />
-  );
-  const offLimits = moves.offLimits.filter((o) => o.reason !== 'own');
-  const wrapped = Object.values(game.gifts).filter((g) => !g.opened).sort((a, b) => a.number - b.number);
-
-  return (
-    <div className="board" ref={ref}>
-      <section className="grabs">
-        <h2>{game.phase === 'redemption' ? 'Can swap for' : 'Up for grabs'}</h2>
-        <div className="tags">
-          {moves.canSteal.map((id) => card(id))}
-          {!moves.canSteal.length && <p className="empty">Nothing to steal. {moves.canOpen.length ? 'Open a gift!' : ''}</p>}
-        </div>
-      </section>
-      {offLimits.length > 0 && (
-        <section>
-          <h2>Off limits</h2>
-          <div className="tags">{offLimits.map((o) => card(o.giftId, BADGES[o.reason], true))}</div>
-        </section>
-      )}
-      {wrapped.length > 0 && (
-        <section>
-          <h2>Still wrapped</h2>
-          <div className="tiles">
-            {wrapped.map((g) => <div className="wrapped" data-tone={g.number % 5} key={g.number}><span>{g.number}</span></div>)}
-          </div>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function Feed({ data }: { data: BroadcastPayload }) {
-  const game = data.game!;
-  const entries = game.history.map((entry, i) => ({ entry, i })).slice(-3).reverse();
+  const entries = game.history.map((entry, i) => ({ entry, i })).filter(({ i }) => i !== skip).slice(-3).reverse();
   return (
     <ul className="feed">
       {entries.map(({ entry, i }) => <li key={i}>{describeEntry(entry, game, data.players)}</li>)}
-      {!entries.length && <li>Let the gifting begin!</li>}
+      {!game.history.length && <li>Let the gifting begin!</li>}
     </ul>
   );
 }
 
-function Hero({ data }: { data: BroadcastPayload }) {
+/** Sizes the name by its longest word, so long names wrap before they shrink. */
+const nameStyle = (name: string) => ({ '--len': Math.max(...name.split(/[\s-]+/).map((w) => w.length)) }) as CSSProperties;
+
+/** Who is up, what just happened, and who is next. */
+function Stage({ data }: { data: BroadcastPayload }) {
   const game = data.game!;
   const who = (id: string | null) => playerName(data.players, id);
   const active = who(game.activePlayerId);
-
-  if (game.phase === 'redemption') {
-    const held = Object.keys(game.gifts).find((id) => game.gifts[id].holderId === game.activePlayerId);
-    return (
-      <div className="hero redemption">
-        <p className="kicker">Redemption round</p>
-        <h1>{active}: swap or keep?</h1>
-        {held && <p>{active} is holding the {giftName(game, held)}</p>}
-      </div>
-    );
-  }
-
-  const steal = game.stealsThisTurn > 0 ? [...game.history].reverse().find((h) => h.kind === 'steal') : undefined;
+  const redemption = game.phase === 'redemption';
+  const held = Object.keys(game.gifts).find((id) => game.gifts[id].holderId === game.activePlayerId);
+  const stolen = game.stealsThisTurn > 0 ? game.history.findLastIndex((h) => h.kind === 'steal') : -1;
+  const steal = game.history[stolen];
   const next = game.order.slice(game.turnIndex + 1, game.turnIndex + 4).map(who);
   const max = data.event.settings.maxStealsPerTurn;
+
   return (
-    <div className={`hero${steal ? ' robbed' : ''}`} key={game.history.length}>
-      {/* Long names shrink so they stay on one line and leave the board room. */}
-      <h1 style={{ '--len': active.length + 6 } as CSSProperties}><span>Now up</span> {active}</h1>
-      {steal && (
-        <p className="shout">
-          {who(steal.actor)} just stole from {active}. {active} picks again!
-          {max !== null && ` (${game.stealsThisTurn} of ${max} steals)`}
-        </p>
-      )}
-      <p className="next">{next.length ? <>Up next: {next.join(', ')}</> : 'Last turn!'}</p>
+    <div className="stage">
+      <div className={`hero${redemption ? ' redemption' : steal ? ' robbed' : ''}`} key={game.history.length}>
+        <p className="kicker">{redemption ? 'Redemption round' : 'Now up'}</p>
+        <h1 style={nameStyle(active)}>{active}</h1>
+        {redemption && <p className="shout">Swap or keep?{held && ` ${active} has the ${giftName(game, held)}.`}</p>}
+        {steal?.kind === 'steal' && (
+          <p className="shout">
+            {who(steal.actor)} stole the {giftName(game, steal.giftId)} from {active}. {active} picks again.
+            {max !== null && ` (${game.stealsThisTurn} of ${max} steals)`}
+          </p>
+        )}
+      </div>
+      {!redemption && <p className="next">{next.length ? `Up next: ${next.join(', ')}` : 'Last turn!'}</p>}
+      <Feed data={data} skip={stolen >= 0 ? stolen : undefined} />
     </div>
   );
 }
@@ -112,7 +64,8 @@ export default function Display({ data, connected }: { data: BroadcastPayload; c
       <header>
         <Logo />
         <span className="event-name">{data.event.name}</span>
-        {game?.phase === 'playing' && <span className="turn">Turn {game.turnIndex + 1} / {game.order.length}</span>}
+        <button type="button" className="sound-toggle" aria-pressed={state === 'on'} onClick={toggle}>{SOUND_LABELS[state]}</button>
+        {game?.phase === 'playing' && <span className="turn">Turn {game.turnIndex + 1} of {game.order.length}</span>}
       </header>
 
       {!game ? (
@@ -123,15 +76,13 @@ export default function Display({ data, connected }: { data: BroadcastPayload; c
       ) : game.phase === 'finished' ? (
         <div className="finished" ref={finishRef}><Leaderboard data={data} /></div>
       ) : (
-        <>
-          <Hero data={data} />
-          <Board data={data} />
-          <Feed data={data} />
-        </>
+        <div className={`play-area${Object.keys(game.gifts).length > 20 ? ' dense' : ''}`}>
+          <Stage data={data} />
+          <TagWall data={data} />
+        </div>
       )}
 
       {!connected && <div className="reconnecting">reconnecting…</div>}
-      <button type="button" className="sound-toggle" aria-pressed={state === 'on'} onClick={toggle}>{SOUND_LABELS[state]}</button>
     </main>
   );
 }

@@ -107,7 +107,6 @@ input[type='checkbox'] { width: 44px; height: 44px; min-height: 44px; accent-col
 .admin-header .logo:has(+ h1) { font-size: 1.8rem; }
 .home .logo { width: 120px; height: auto; justify-self: center; opacity: 1; }
 .display > header .logo { align-self: center; }
-.display .turn { margin-left: auto; }
 
 /* ---------- Gift tags and wrapped boxes (shared) ---------- */
 .tag {
@@ -131,10 +130,11 @@ input[type='checkbox'] { width: 44px; height: 44px; min-height: 44px; accent-col
 .tag-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .tag-text strong { font-family: var(--tag-hand); font-weight: 700; font-size: 1.1em; line-height: 1.15; overflow-wrap: anywhere; }
 .tag-holder { color: var(--ink-soft); overflow-wrap: anywhere; }
+.dots .unused { color: var(--twine); }
 .dots { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; font-weight: 600; }
 .badge { background: var(--ink); color: var(--paper); border-radius: 0.9em; padding: 0.15em 0.6em; font-size: 0.8em; font-weight: 600; line-height: 1.25; align-self: flex-start; margin-top: 0.2em; }
 .tag.off { background: var(--off); }
-.tag.off .dots { color: var(--ink); }
+.tag.off .dots, .tag.off .dots .unused { color: var(--ink); }
 button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--accent); }
 
 .wrapped {
@@ -233,30 +233,79 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .take-home li { display: flex; flex-direction: column; background: var(--surface); border-radius: 0.6em; padding: 0.6em 0.8em; overflow-wrap: anywhere; }
 .take-home strong { color: var(--highlight); }
 
-/* ---------- Display (TV) ---------- */
-.display { height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: 1.4vh; padding: 2vh 2.5vw; font-size: 1.35vw; }
-.display > header { display: flex; justify-content: space-between; align-items: baseline; gap: 2vw; font-size: 2.2vw; font-weight: 600; }
+/* ---------- Display (TV). Nothing here is smaller than 1.6vw. ---------- */
+.display { height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: 1.6vh; padding: 2vh 2.5vw; font-size: 1.6vw; }
+.display > header { display: flex; align-items: center; gap: 1.5vw; font-size: 2.2vw; font-weight: 600; }
+.display .event-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .display .turn { color: var(--highlight); white-space: nowrap; }
-.hero { text-align: center; }
-.hero h1 { font-size: min(6vw, 11vh, calc(150vw / var(--len, 12))); overflow-wrap: anywhere; }
-.hero h1 span { font-size: 0.45em; color: var(--soft); margin-right: 0.3em; }
-.hero p { font-size: 1.8vw; }
-.hero .shout { display: inline-block; margin-top: 0.3em; background: var(--highlight); color: var(--ink); border-radius: 999px; padding: 0.15em 1em; font-weight: 600; }
-.hero .next { color: var(--soft); margin-top: 0.2em; }
-.hero.redemption { background: var(--highlight); color: var(--ink); border-radius: 1vw; padding: 1.5vh 2vw; }
-.hero .kicker { font-weight: 600; font-size: 2.4vw; }
-.board { --fit: 1; flex: 1; min-height: 0; overflow: hidden; font-size: calc(1.5vw * var(--fit)); display: flex; flex-direction: column; gap: 1em; border-top: 3px solid var(--line); padding-top: 1.2vh; }
-.board section { display: flex; flex-direction: column; gap: 0.4em; }
-.board h2 { font-size: 1.15em; color: var(--soft); }
-.board .grabs h2 { color: var(--highlight); }
-.tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: 0.6em; }
-.empty { font-size: 1.2em; }
-.tiles { display: flex; flex-wrap: wrap; gap: 0.5em; }
-.tiles .wrapped { width: 3.4em; height: 3.4em; }
-.feed { list-style: none; border-top: 3px solid var(--line); padding-top: 1vh; font-size: 1.4vw; color: var(--faded); }
-.feed li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.feed li:first-child { color: var(--paper); font-size: 1.35em; font-weight: 600; }
-.feed li:first-child::before { content: '▸ '; color: var(--highlight); }
+.play-area { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 31%) minmax(0, 1fr); gap: 2vw; }
+
+/* Stage: left, quiet, except when somebody has been robbed. */
+.stage { display: flex; flex-direction: column; gap: 1.6vh; min-height: 0; overflow: hidden; }
+.hero { border-radius: 1vw; padding: 1.5vh 1.2vw; }
+.hero.robbed, .hero.redemption { background: var(--highlight); color: var(--ink); }
+.hero .kicker { font-size: 2vw; font-weight: 600; }
+.hero h1 { font-stretch: 75%; font-size: min(8vw, 15vh, calc(54vw / var(--len, 6))); line-height: 1; overflow-wrap: anywhere; }
+.hero .shout { margin-top: 1vh; font-size: 1.9vw; font-weight: 600; line-height: 1.25; }
+.stage .next { padding: 0 1.2vw; font-size: 1.8vw; color: var(--soft); }
+/* A line that will not fit wraps into a hidden second column, so none is ever cut in half. */
+.feed { list-style: none; flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-flow: column wrap; justify-content: flex-end; column-gap: 4vw; row-gap: 0.8vh; padding: 0 1.2vw; color: var(--faded); line-height: 1.25; }
+.feed li { width: 100%; flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.feed li:first-child { color: var(--paper); font-size: 2vw; font-weight: 600; -webkit-line-clamp: 3; border-top: 0.2vw solid var(--twine); padding-top: 1.2vh; }
+
+/* Wall: one hook per gift on a scalloped twine garland. useFit scales this alone. */
+.wall { --fit: 1; min-height: 0; overflow: hidden; font-size: calc(2vw * var(--fit)); display: flex; flex-direction: column; gap: 0.5em; padding: 0.1em 0.2em; }
+.garland { list-style: none; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: 0.3em; align-items: start; }
+.hang { position: relative; min-width: 0; padding: 1.1em 0.3em 0.55em; }
+.hang::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 0.8em; background: var(--twine);
+  /* A sagging line that meets its neighbours at full thickness. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 18 100 2' fill='none' stroke='black' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.hang:not(.empty)::after { content: ''; position: absolute; z-index: 1; left: calc(50% - 0.05em); top: 0.4em; height: 1.2em; width: 0.1em; background: var(--twine); }
+.hang > .tag { rotate: var(--tilt); transform-origin: top; }
+.wall .tag {
+  display: grid;
+  grid-template: 'text text' auto 'icon dots' auto / auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 0.1em 0.4em;
+  width: 100%;
+  padding: 1.15em 0.15em 0.45em;
+  border-radius: 0;
+  text-align: center;
+  clip-path: polygon(0.8em 0, calc(100% - 0.8em) 0, 100% 0.8em, 100% 100%, 0 100%, 0 0.8em);
+}
+.wall .tag::before { left: calc(50% - 0.3em); top: 0.3em; }
+.wall .tag-text { grid-area: text; }
+.wall .tag-text strong { font-size: 1em; line-height: 1.1; }
+.wall .tag-text strong.long { font-size: 0.85em; }
+.wall .tag-text > * { hyphens: auto; overflow-wrap: break-word; }
+.wall .tag-holder { font-size: 0.85em; line-height: 1.2; font-weight: 600; }
+.wall .tag-icon { grid-area: icon; font-size: 0.95em; }
+.wall .dots { grid-area: dots; font-size: 0.9em; }
+.hang.own > .tag { box-shadow: inset 0 0 0 0.2em var(--accent); }
+.knot { position: absolute; z-index: 2; left: calc(50% - 0.55em); top: 1.2em; width: 1.1em; height: 0.6em; rotate: var(--tilt); }
+.knot::before, .knot::after { content: ''; position: absolute; left: 0; top: 0.2em; width: 1.1em; height: 0.24em; border-radius: 0.11em; background: var(--twine); box-shadow: 0 0 0 0.04em var(--ink); }
+.knot::before { rotate: 32deg; }
+.knot::after { rotate: -32deg; }
+.stamp { position: absolute; z-index: 2; left: 50%; bottom: 0; translate: -50% 0; rotate: -5deg; white-space: nowrap; background: var(--ink); color: var(--paper); border: 0.08em solid var(--paper); border-radius: 0.3em; padding: 0 0.4em; font-size: 0.8em; font-weight: 600; }
+/* Big games: a narrower stage and tighter hooks, so names stay readable. */
+.play-area.dense { grid-template-columns: minmax(0, 24%) minmax(0, 1fr); gap: 1.2vw; }
+.dense .hang { padding: 0.75em 0.12em 0.15em; }
+.dense .hang::before { height: 0.5em; }
+.dense .hang:not(.empty)::after { top: 0.25em; height: 0.9em; }
+.dense .wall .tag { padding: 0.9em 0.05em 0.2em; column-gap: 0.2em; }
+.dense .knot { top: 0.8em; }
+.dense .hang::before, .dense .garland { margin: 0; }
+.dense .garland { row-gap: 0; }
+.dense .wall .tag-text strong, .dense .wall .tag-holder { line-height: 1.02; }
+.dense .wall .tag-icon { display: none; }
+.dense .hero h1 { font-size: min(6vw, 13vh, calc(42vw / var(--len, 6))); }
+.peg { display: block; text-align: center; font-size: 0.8em; color: var(--twine); }
+.pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin-top: auto; padding: 0.4em 0.6em 0.8em; }
+.pile .wrapped { width: 3.8em; height: 3.8em; margin: 0 -0.1em; box-shadow: 0 0 0 0.1em var(--bg); }
+.pile.many .wrapped { width: 2.6em; height: 2.6em; }
 .waiting { --fit: 1; flex: 1; min-height: 0; overflow: hidden; text-align: center; display: flex; flex-direction: column; justify-content: safe center; gap: 4vh; font-size: calc(2.2vw * var(--fit)); }
 .waiting h1 { font-size: 3em; }
 .waiting ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6em; }
@@ -264,17 +313,16 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .finished { --fit: 1; flex: 1; min-height: 0; overflow: hidden; font-size: calc(1.45vw * var(--fit)); }
 .finished .awards { grid-template-columns: repeat(4, 1fr); }
 .finished .take-home { grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); }
-.reconnecting { position: fixed; right: 1vw; bottom: 1vh; display: flex; align-items: center; gap: 0.5em; color: var(--highlight); font-size: max(14px, 1vw); }
+.reconnecting { position: fixed; right: 1vw; bottom: 1vh; display: flex; align-items: center; gap: 0.5em; color: var(--highlight); font-size: max(14px, 1.6vw); }
 .reconnecting::before { content: ''; width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--highlight); }
-.feed { padding-left: max(150px, 9vw); } /* Room for the sound toggle. */
-.sound-toggle { position: fixed; left: 1vw; bottom: 1vh; font-size: max(14px, 1vw); opacity: 0.35; }
+.sound-toggle { flex: none; font-size: max(14px, 1.6vw); opacity: 0.35; }
 .sound-toggle:hover, .sound-toggle:focus-visible { opacity: 1; }
 
 /* ---------- Motion (600ms at most) ---------- */
 .flip { animation: flip 500ms ease-out; }
 .pulse { animation: pulse 600ms ease-out; }
 .snap { animation: snap 450ms cubic-bezier(0.2, 1.6, 0.4, 1); }
-.hero.robbed .shout { animation: pulse 600ms ease-out; }
+.hero.robbed .shout { animation: pulse 600ms ease-out; transform-origin: left; }
 @keyframes flip { from { transform: rotateY(90deg); } }
 @keyframes pulse { 30% { transform: scale(1.06); filter: brightness(1.15) saturate(1.6); } }
 @keyframes snap { from { transform: scale(0.75) rotate(-3deg); } }

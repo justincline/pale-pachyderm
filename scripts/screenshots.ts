@@ -79,6 +79,12 @@ async function shot(page: Page, path: string, name: string, options: { full?: bo
   await options.then?.();
   await page.waitForTimeout(500);
   await page.screenshot({ path: join(out, `${name}.png`), fullPage: options.full });
+  // The wall shrinks to fit: report how small its text ended up, against the 1.6vw floor.
+  const small = await page.evaluate(() => {
+    const el = document.querySelector('.wall .tag-text strong');
+    return el ? parseFloat(getComputedStyle(el).fontSize) : null;
+  });
+  if (small !== null && name.match(/^(tv-turn|big-wall|long-tv)$/)) console.log(`${name}: gift names at ${((small / 1920) * 100).toFixed(2)}vw`);
 }
 
 const themed = async (name: string) => {

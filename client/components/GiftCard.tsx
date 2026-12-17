@@ -21,7 +21,8 @@ export default function GiftCard({ data, giftId, badge, off, effect, onClick }: 
     <>
       <span className="tag-icon" aria-hidden>{iconFor(data.categories, gift.categoryId)}</span>
       <span className="tag-text">
-        <strong>{giftName(game, giftId)}</strong>
+        {/* One very long word is set a little smaller, so it is not split across lines. */}
+        <strong className={/\S{12}/.test(giftName(game, giftId)) ? 'long' : undefined}>{giftName(game, giftId)}</strong>
         <span className="tag-holder">{holder}</span>
         {badge && <span className="badge">{badge}</span>}
       </span>
