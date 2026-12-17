@@ -35,7 +35,6 @@ export default function ShareSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet title="Screens" onClose={onClose}>
       <a className="button wide" href="/display" target="_blank" rel="noreferrer">Open the display in a new window</a>
-      <p>Or scan to open on another device:</p>
       <div className="chips" role="group" aria-label="Screen">
         {SCREENS.map((s) => chip(s.path, s.name, s.path === path, () => { setPath(s.path); setIndex(0); }))}
       </div>

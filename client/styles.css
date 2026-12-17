@@ -70,7 +70,7 @@
   --soft: #b3c2b8;
   --faded: #c3c8c9;
   --off: #9a9d9d;
-  --disabled: #656c70;
+  --disabled: #5f666a;
 }
 :root { color: var(--paper); background: var(--bg); --tag-hand: 'Kalam', 'Bricolage Grotesque Variable', cursive; }
 * { box-sizing: border-box; }
@@ -130,10 +130,11 @@ input[type='checkbox'] { width: 44px; height: 44px; min-height: 44px; accent-col
 .tag-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .tag-text strong { font-family: var(--tag-hand); font-weight: 700; font-size: 1.1em; line-height: 1.15; overflow-wrap: anywhere; }
 .tag-holder { color: var(--ink-soft); overflow-wrap: anywhere; }
-.dots .unused { color: var(--twine); }
+.dots .unused { color: color-mix(in srgb, var(--twine) 65%, var(--ink)); }
 .dots { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; font-weight: 600; }
 .badge { background: var(--ink); color: var(--paper); border-radius: 0.9em; padding: 0.15em 0.6em; font-size: 0.8em; font-weight: 600; line-height: 1.25; align-self: flex-start; margin-top: 0.2em; }
 .tag.off { background: var(--off); }
+.tag.off .tag-holder { color: var(--ink); }
 .tag.off .dots, .tag.off .dots .unused { color: var(--ink); }
 button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--accent); }
 
@@ -224,7 +225,7 @@ input[type='checkbox'][role='switch']:checked {
 /* ---------- Leaderboard: winners set large on the page, take-home as gift tags ---------- */
 .leaderboard { display: flex; flex-direction: column; gap: 1.2em; }
 .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr)); gap: 1.2em; align-items: start; }
-.award { border-top: 0.15em solid var(--twine); padding-top: 0.6em; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.award { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 .admin .award, .admin .homes, .admin .untouched { gap: 4px; }
 .leaderboard h2 { font-size: 1em; color: var(--soft); }
 .winner { list-style: none; font-size: 2.2em; font-weight: 600; line-height: 1.1; margin: 0.1em 0; }
@@ -272,16 +273,9 @@ input[type='checkbox'][role='switch']:checked {
 .wall { --fit: 1; min-height: 0; overflow: hidden; font-size: calc(2vw * var(--fit)); display: flex; flex-direction: column; gap: 0.5em; padding: 0.1em 0.2em; }
 .garland { list-style: none; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: 0.3em; align-items: start; }
 .hang { position: relative; min-width: 0; padding: 1.1em 0.3em 0.55em; }
-.hang::before {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 0.8em; background: var(--twine);
-  /* A sagging line that meets its neighbours at full thickness. */
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 18 100 2' fill='none' stroke='black' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-}
-.hang:not(.empty)::after { content: ''; position: absolute; z-index: 1; left: calc(50% - 0.05em); top: 0.4em; height: 1.2em; width: 0.1em; background: var(--twine); }
-.hang > .tag { rotate: var(--tilt); transform-origin: top; }
 .wall .tag {
   display: grid;
-  grid-template: 'text text' auto 'icon dots' auto / auto auto;
+  grid-template-columns: minmax(0, 1fr);
   justify-content: center;
   align-items: center;
   gap: 0.1em 0.4em;
@@ -292,30 +286,20 @@ input[type='checkbox'][role='switch']:checked {
   clip-path: polygon(0.8em 0, calc(100% - 0.8em) 0, 100% 0.8em, 100% 100%, 0 100%, 0 0.8em);
 }
 .wall .tag::before { left: calc(50% - 0.3em); top: 0.3em; }
-.wall .tag-text { grid-area: text; }
 .wall .tag-text strong { font-size: 1em; line-height: 1.1; }
 .wall .tag-text strong.long { font-size: 0.85em; }
 .wall .tag-text > * { hyphens: auto; overflow-wrap: break-word; }
 .wall .tag-holder { font-size: 0.85em; line-height: 1.2; font-weight: 600; }
-.wall .tag-icon { grid-area: icon; font-size: 0.95em; }
-.wall .dots { grid-area: dots; font-size: 0.9em; }
+.wall .tag-icon { display: none; }
+.wall .dots { font-size: 0.9em; }
 .hang.own > .tag { box-shadow: inset 0 0 0 0.2em var(--accent); }
-.knot { position: absolute; z-index: 2; left: calc(50% - 0.55em); top: 1.2em; width: 1.1em; height: 0.6em; rotate: var(--tilt); }
-.knot::before, .knot::after { content: ''; position: absolute; left: 0; top: 0.2em; width: 1.1em; height: 0.24em; border-radius: 0.11em; background: var(--twine); box-shadow: 0 0 0 0.04em var(--ink); }
-.knot::before { rotate: 32deg; }
-.knot::after { rotate: -32deg; }
 .stamp { position: absolute; z-index: 2; left: 50%; bottom: 0; translate: -50% 0; rotate: -5deg; white-space: nowrap; background: var(--ink); color: var(--paper); border: 0.08em solid var(--paper); border-radius: 0.3em; padding: 0 0.4em; font-size: 0.8em; font-weight: 600; }
 /* Big games: a narrower stage and tighter hooks, so names stay readable. */
 .play-area.dense { grid-template-columns: minmax(0, 24%) minmax(0, 1fr); gap: 1.2vw; }
 .dense .hang { padding: 0.75em 0.12em 0.15em; }
-.dense .hang::before { height: 0.5em; }
-.dense .hang:not(.empty)::after { top: 0.25em; height: 0.9em; }
 .dense .wall .tag { padding: 0.9em 0.05em 0.2em; column-gap: 0.2em; }
-.dense .knot { top: 0.8em; }
-.dense .hang::before, .dense .garland { margin: 0; }
 .dense .garland { row-gap: 0; }
 .dense .wall .tag-text strong, .dense .wall .tag-holder { line-height: 1.02; }
-.dense .wall .tag-icon { display: none; }
 .dense .hero h1 { font-size: min(6vw, 13vh, calc(42vw / var(--len, 6))); }
 .peg { display: block; text-align: center; font-size: 0.8em; color: var(--twine); }
 .pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin-top: auto; padding: 0.4em 0.6em 0.8em; }
@@ -330,7 +314,6 @@ input[type='checkbox'][role='switch']:checked {
 }
 .name-tags li::before { content: ''; position: absolute; left: 0.5em; top: calc(50% - 0.22em); width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--bg); }
 .order-number { color: var(--ink-soft); margin-right: 0.3em; }
-.house-rules { border-top: 0.2vw solid var(--twine); padding-top: 2vh; }
 .house-rules h2 { font-size: 1em; color: var(--soft); }
 .house-rules ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3em 2em; margin-top: 0.4em; }
 .finished { --fit: 1; flex: 1; min-height: 0; overflow: hidden; font-size: calc(1.9vw * var(--fit)); padding: 0 0.3em; }
@@ -339,6 +322,25 @@ input[type='checkbox'][role='switch']:checked {
 .reconnecting::before { content: ''; width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--highlight); }
 .sound-toggle { flex: none; font-size: max(14px, 1.6vw); opacity: 0.35; }
 .sound-toggle:hover, .sound-toggle:focus-visible { opacity: 1; }
+
+/* ---------- Experiment: twine garland and lock knot. Delete this block to drop it. ---------- */
+.hang::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 0.8em; background: var(--twine);
+  /* A sagging line that meets its neighbours at full thickness. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 18 100 2' fill='none' stroke='black' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.hang:not(.empty)::after { content: ''; position: absolute; z-index: 1; left: calc(50% - 0.05em); top: 0.4em; height: 1.2em; width: 0.1em; background: var(--twine); }
+.knot { position: absolute; z-index: 2; left: calc(50% - 0.55em); top: 1.2em; width: 1.1em; height: 0.6em; rotate: var(--tilt); }
+.knot::before, .knot::after { content: ''; position: absolute; left: 0; top: 0.2em; width: 1.1em; height: 0.24em; border-radius: 0.11em; background: var(--twine); box-shadow: 0 0 0 0.04em var(--ink); }
+.knot::before { rotate: 32deg; }
+.knot::after { rotate: -32deg; }
+.dense .hang::before { height: 0.5em; }
+.dense .hang:not(.empty)::after { top: 0.25em; height: 0.9em; }
+.dense .knot { top: 0.8em; }
+.dense .hang::before, .dense .garland { margin: 0; }
+
+/* ---------- Experiment: tilted tags on the TV wall. Delete this block to drop it. ---------- */
+.hang > .tag { rotate: var(--tilt); transform-origin: top; }
 
 /* ---------- Motion (600ms at most) ---------- */
 .flip { animation: flip 500ms ease-out; }
@@ -371,8 +373,6 @@ input[type='checkbox'][role='switch']:checked {
 :root[data-theme='confetti'] .tag[data-tone='3'] { background: #eadfff; }
 :root[data-theme='confetti'] .tag[data-tone='4'] { background: #d8eaff; }
 :root[data-theme='confetti'] .tag.off { background: var(--off); }
-:root[data-theme='confetti'] .award:nth-child(2) { border-top-color: #ff8a1f; }
-:root[data-theme='confetti'] .award:nth-child(3) { border-top-color: #19c6a8; }
 
 /* ---------- How-to page ---------- */
 .howto { max-width: 42em; margin: 0 auto; padding: 16px 16px 60px; font-size: 17px; line-height: 1.5; display: flex; flex-direction: column; gap: 28px; }

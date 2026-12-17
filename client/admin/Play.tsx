@@ -87,7 +87,7 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
           detail={held ? `${active} has the ${giftName(game, held)}. Swap it, or keep it.` : undefined} />
       ) : lastSteal ? (
         <Banner tone="robbed" title={`${active} was robbed`}
-          detail={`Their move. ${max === null ? `Turn ${game.turnIndex + 1} of ${game.order.length}` : `${game.stealsThisTurn} of ${max} steals used this turn`}`} />
+          detail={max === null ? `Turn ${game.turnIndex + 1} of ${game.order.length}` : `${game.stealsThisTurn} of ${max} steals used this turn`} />
       ) : (
         <Banner title={`${active}'s turn`} detail={`Turn ${game.turnIndex + 1} of ${game.order.length}`} />
       )}

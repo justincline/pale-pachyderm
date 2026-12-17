@@ -129,7 +129,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
       </section>
 
       <section>
-        <h2>Players, in turn order ({draft.players.length})</h2>
+        <h2>Players, in turn order</h2>
         <form className="row" onSubmit={(e) => { e.preventDefault(); createPlayers(); }}>
           <input type="number" inputMode="numeric" min={2} max={100} placeholder="How many?" aria-label="Number of players"
             value={count} onChange={(e) => setCount(e.target.value)} />

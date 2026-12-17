@@ -64,5 +64,27 @@ Choices made where PLAN.md was silent or ambiguous.
 - Added categories are not part of the move log, so Whoops keeps them. Renaming and deleting stay on the setup screen.
 - The lists are in `shared/categories.ts`.
 
+## Redesign
+Screen by screen (before and after shots: `npm run shots <label>`):
+- **TV during play:** a narrow stage (who is up, the move just made, who is next, the last moves) beside a wall of tags, because the gifts are what the room watches. The separate "Up for grabs" and "Off limits" sections are gone: a gift that cannot be taken is dimmed and stamped where it hangs. This changes PLAN.md section 9.
+- **TV waiting:** the event name, numbered name tags in turn order and the house rules, so the room has something to read.
+- **TV finished:** winners set large, take-home as "To ..." tags, and a reveal (most robbed, top thief, most stolen, then the rest) only when the screen watched the game end.
+- **Phone during play:** a one-row header, gifts in number order so rows never jump, and a bottom bar that says what Whoops will undo.
+- **Phone setup:** one numbered player list that is the turn order, a switch for redemption, smaller category rows, Start game in the bottom bar.
+- **Menu:** "Screens" replaces the Open display and Show QR header buttons. How to moved into the menu on setup.
+- **Home and how-to:** unchanged apart from the shared colours and weights.
+
+Choices the redesign plan left open:
+- Every gift number has its own hook from the start, empty until opened, so opening #3 never moves when #1 is opened later. Hooks per row depend only on the number of gifts.
+- Stamps: "Locked", "Not yet" (no steal-back this turn), "No steal-back" (when steal-back is never allowed), "Steal limit". In redemption the first player's own gift has a red ring.
+- Handwriting face: Kalam 700 passed at quarter size on the long-names and 30-gift walls. Patrick Hand failed: its thin strokes fade.
+- Category icons are left off TV tags (mirror check). Very long words are set a little smaller so they are not split.
+- Big games: over 20 gifts the stage narrows and hooks tighten; over 16 players the finish screen shows a count instead of the untouched names.
+- While a robbery is on the stage, that move is left out of the feed so it is not said twice.
+- The sound button moved to the TV header.
+- Mirror check, one thing removed per screen: tag icons (TV play), the rule above house rules (waiting), award top rules (finish), "their move" line (phone play), the player count (setup), the "Or scan" line (Screens).
+- Known gap: 30 players, or six 60-character gift names all tied, put the finish screen's smallest text at about 1.4 to 1.5vw, under the 1.6vw floor.
+- Dev-only dependency `playwright` takes the screenshots; new runtime dependency `@fontsource/kalam` bundles the face.
+
 ## Name
 - The app is called Pale Pachyderm (PLAN.md calls it White Elephant Manager). "White elephant" still names the game itself.
