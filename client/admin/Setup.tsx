@@ -1,6 +1,7 @@
 import Logo from '../components/Logo';
 import { useState } from 'react';
 import type { BroadcastPayload, Settings, StealBack } from '../../shared/types';
+import ShareScreen from '../components/ShareScreen';
 import Sheet from '../components/Sheet';
 import ThemePicker from '../components/ThemePicker';
 import type { Send } from './Admin';
@@ -92,6 +93,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
         <h1>Set up the exchange</h1>
         <a className="button" href="/how-to" target="_blank" rel="noreferrer">How to</a>
         <a className="button" href="/display" target="_blank" rel="noreferrer">Open display</a>
+        <ShareScreen />
       </header>
 
       <section>

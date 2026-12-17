@@ -14,5 +14,5 @@ export default defineConfig({
       '/socket.io': { target: 'http://localhost:3000', ws: true },
     },
   },
-  test: { root: '.', include: ['shared/**/*.test.ts', 'server/**/*.test.ts'] },
+  test: { root: '.', include: ['shared/**/*.test.ts', 'server/**/*.test.ts', 'client/**/*.test.ts'] },
 });

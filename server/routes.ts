@@ -5,6 +5,7 @@ import express, { type ErrorRequestHandler, type Request } from 'express';
 import { Server } from 'socket.io';
 import { EngineError } from '../shared/engine';
 import { openDb } from './db';
+import { lanAddresses } from './lan';
 import { HttpError, Store } from './state';
 
 export const DIST = resolve(import.meta.dirname, '../dist');
@@ -19,6 +20,7 @@ export function createApp({ dbPath, pin }: { dbPath: string; pin?: string }) {
 
   app.use(express.json());
   app.get('/api/state', (_req, res) => void res.json(store.payload()));
+  app.get('/api/addresses', (_req, res) => void res.json({ hosts: lanAddresses() }));
 
   // Writes must be JSON: a browser then preflights other sites' requests, which are never approved.
   // Not req.is(), which returns null for a write with no body.

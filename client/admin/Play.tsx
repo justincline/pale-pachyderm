@@ -6,6 +6,7 @@ import Banner from '../components/Banner';
 import CategoryChip from '../components/CategoryChip';
 import GiftCard from '../components/GiftCard';
 import Leaderboard from '../components/Leaderboard';
+import ShareScreen from '../components/ShareScreen';
 import Sheet from '../components/Sheet';
 import type { Send } from './Admin';
 import Menu from './Menu';
@@ -80,6 +81,7 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
         <Logo />
         <span className="event-name">{data.event.name}</span>
         <a className="button" href="/display" target="_blank" rel="noreferrer">Open display</a>
+        <ShareScreen />
         <Menu data={data} send={send} />
       </header>
 

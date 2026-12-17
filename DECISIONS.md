@@ -42,5 +42,11 @@ Choices made where PLAN.md was silent or ambiguous.
 - Ties share a place and use up the ones after it (two firsts are followed by third), so a big tie can fill the card on its own.
 - Zero never places: with no steals the card says "Nobody!". Untouched is unchanged.
 
+## Screen QR code
+- **Show QR** offers two targets: the TV display, and the admin so the operator can run the game from a phone or tablet. It is not shown on the TV, where anyone in the room could scan it.
+- No copy button: the clipboard API needs HTTPS, so the address is selectable text instead.
+- With no LAN address (or if the lookup fails), the code uses the address the page was opened on, and warns when that only works on this computer.
+- New dependencies: `qrcode` (with `@types/qrcode` for development) builds the code in the browser, so no internet is needed.
+
 ## Name
 - The app is called Pale Pachyderm (PLAN.md calls it White Elephant Manager). "White elephant" still names the game itself.

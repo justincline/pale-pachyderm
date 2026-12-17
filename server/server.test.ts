@@ -228,4 +228,13 @@ describe('server', () => {
     }
     expect(storedActions()).toEqual([]);
   });
+
+  it('lists LAN addresses without needing the PIN', async () => {
+    await app.close();
+    await boot('1234');
+    const res = await call('GET', '/api/addresses');
+    expect(res.status).toBe(200);
+    expect(Array.isArray(res.body.hosts)).toBe(true);
+    expect(res.body.hosts.every((h: unknown) => typeof h === 'string' && !String(h).startsWith('127.'))).toBe(true);
+  });
 });

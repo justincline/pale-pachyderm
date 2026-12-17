@@ -201,6 +201,8 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip.selected { background: var(--highlight); border-color: var(--highlight); color: var(--ink); }
 .question { font-size: 1.3rem; font-weight: 700; }
+.qr { width: min(72vw, 340px); aspect-ratio: 1; align-self: center; }
+.qr-url { font-size: 1.3rem; font-weight: 700; text-align: center; word-break: break-all; user-select: all; }
 @media (min-width: 700px) { .scrim { align-items: center; } .sheet { border-radius: 18px; } }
 
 /* ---------- Leaderboard ---------- */

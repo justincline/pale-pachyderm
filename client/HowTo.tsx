@@ -80,6 +80,9 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
         <p>On the Mac, open Control Center, then Screen Mirroring, and pick the Apple TV as an extended display. Then follow step 3 above.</p>
         <h3>Smart TV browser</h3>
         <p>On the same Wi-Fi, type the Display address shown when the app started. Some TV browsers are too old to work, so test it first.</p>
+        <ul>
+          <li><strong>Smart TV, tablet or phone:</strong> on the admin page, tap <strong>Show QR</strong> and scan it, or type the address shown under the code.</li>
+        </ul>
         <p>Cut-off edges? Set the TV's picture size to Screen Fit or Just Scan.</p>
       </section>
 
