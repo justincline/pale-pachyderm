@@ -1,0 +1,41 @@
+# Decisions
+
+Choices made where PLAN.md was silent or ambiguous.
+
+## Rules and engine
+- A skipped player moves to the end of the order. Only players after the current turn can be skipped, so the first player (who gets the redemption round) never changes.
+- `END_GAME` works in the main phase and redemption, not once finished. Whoops reverses it.
+- Refusal reason when several apply: own, then locked, then no steal-back, then steal limit.
+- The steal limit does not apply to the redemption swap.
+- After an early end, wrapped gifts count as Untouched and show as "#N, still wrapped". Players without a gift show "No gift".
+- Tied winners are listed in turn order (gifts in number order). An empty Untouched list shows "None!" rather than "Nobody!".
+- `history` has `swap`, `keep`, `skip` and `end` entries as well as `open` and `steal`.
+
+## Server
+- `lastAction` describes the newest move. The admin reads it just before Whoops to word the "Undid:" toast.
+- Gift edits are only allowed on opened gifts. Opening a gift clears any older edit for that number, so a name from an undone open cannot reappear.
+- A category used by any gift cannot be deleted, and at least one category must remain.
+- `PUT /api/setup` accepts fewer than 2 players so the form can autosave; `POST /api/start` requires 2. Blank names become "Player N". The limit is 200 players.
+- Writes to setup-only routes after the start return 409.
+- `PORT` and `DB_PATH` environment variables override the defaults.
+
+## Admin
+- Setup is one scrolling page that saves automatically. Two devices editing setup at once will overwrite each other; use one.
+- "Create players" resizes the list to N (capped at 100), keeping names already typed.
+- Steal and swap ask for a one-tap confirmation. Keep does not; Whoops covers a mistap.
+- The PIN is asked for on the first refused write, using the browser's prompt.
+
+## Display
+- Game sections shrink their text to fit the screen instead of scrolling.
+- One extra dependency, `@fontsource-variable/bricolage-grotesque`, bundles the font so no internet is needed.
+- Extra files beyond the planned layout: `shared/describe.ts` (move sentences), `shared/stats.ts`, `server/config.ts`, `components/Leaderboard.tsx`, `components/Sheet.tsx`, `display/useFit.ts`, `scripts/seed-demo.ts`.
+
+## Themes (added after the original spec)
+- Three themes: Christmas (default), Hanukkah, Confetti. The choice is saved with the event and applies to the admin, the display and the home page.
+- It is display data, not a rule: it can change mid-game, is outside the action log (Whoops does not touch it), and `PATCH /api/theme` sets it. A reset returns it to Christmas.
+- To add a theme: one entry in `THEMES` (`shared/types.ts`) and one colour block in `client/styles.css`.
+
+## Top 3 leaderboard (changes PLAN.md section 5)
+- Most stolen gift, Top thief and Most robbed list the top 3 places, not only the winner.
+- Ties share a place and use up the ones after it (two firsts are followed by third), so a big tie can fill the card on its own.
+- Zero never places: with no steals the card says "Nobody!". Untouched is unchanged.
