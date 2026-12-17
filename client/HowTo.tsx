@@ -1,3 +1,4 @@
+import Logo from './components/Logo';
 import type { BroadcastPayload } from '../shared/types';
 import { settingsSummary } from './admin/Setup';
 
@@ -6,6 +7,7 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
   return (
     <main className="howto">
       <header className="admin-header">
+        <Logo />
         <h1>How to run the exchange</h1>
         <a className="button" href="/admin">Back to the game</a>
       </header>

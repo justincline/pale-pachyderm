@@ -1,3 +1,4 @@
+import Logo from '../components/Logo';
 import { useState } from 'react';
 import { giftName, playerName } from '../../shared/describe';
 import type { Action, BroadcastPayload, OffLimitsReason } from '../../shared/types';
@@ -76,6 +77,7 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
   return (
     <main className="play">
       <header className="admin-header">
+        <Logo />
         <span className="event-name">{data.event.name}</span>
         <a className="button" href="/display" target="_blank" rel="noreferrer">Open display</a>
         <Menu data={data} send={send} />

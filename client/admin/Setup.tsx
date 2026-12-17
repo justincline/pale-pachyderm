@@ -1,3 +1,4 @@
+import Logo from '../components/Logo';
 import { useState } from 'react';
 import type { BroadcastPayload, Settings, StealBack } from '../../shared/types';
 import Sheet from '../components/Sheet';
@@ -87,6 +88,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
   return (
     <main className="setup">
       <header className="admin-header">
+        <Logo />
         <h1>Set up the exchange</h1>
         <a className="button" href="/how-to" target="_blank" rel="noreferrer">How to</a>
         <a className="button" href="/display" target="_blank" rel="noreferrer">Open display</a>

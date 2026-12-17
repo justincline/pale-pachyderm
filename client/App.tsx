@@ -1,3 +1,4 @@
+import Logo from './components/Logo';
 import { useEffect } from 'react';
 import Admin from './admin/Admin';
 import Display from './display/Display';
@@ -14,6 +15,7 @@ export default function App() {
   if (path !== '/admin' && path !== '/display' && path !== '/how-to') {
     return (
       <main className="home">
+        <Logo />
         <h1>Pale Pachyderm</h1>
         <a className="button primary" href="/admin">Run the game</a>
         <a className="button" href="/display">Open the TV display</a>

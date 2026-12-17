@@ -97,6 +97,13 @@ input[type='checkbox'] { width: 44px; height: 44px; min-height: 44px; accent-col
 
 .home, .loading { display: grid; gap: 16px; justify-content: center; align-content: center; min-height: 100vh; text-align: center; }
 
+/* As tall as the text beside it. */
+.logo { display: block; height: 1em; width: 1.32em; flex: none; opacity: 0.5; }
+.admin-header .logo:has(+ h1) { font-size: 1.8rem; }
+.home .logo { width: 120px; height: auto; justify-self: center; opacity: 1; }
+.display > header .logo { align-self: center; }
+.display .turn { margin-left: auto; }
+
 /* ---------- Gift tags and wrapped boxes (shared) ---------- */
 .tag {
   position: relative;

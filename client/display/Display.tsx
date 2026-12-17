@@ -1,3 +1,4 @@
+import Logo from '../components/Logo';
 import type { CSSProperties } from 'react';
 import { describeEntry, giftName, playerName } from '../../shared/describe';
 import type { BroadcastPayload } from '../../shared/types';
@@ -105,6 +106,7 @@ export default function Display({ data, connected }: { data: BroadcastPayload; c
   return (
     <main className="display">
       <header>
+        <Logo />
         <span className="event-name">{data.event.name}</span>
         {game?.phase === 'playing' && <span className="turn">Turn {game.turnIndex + 1} / {game.order.length}</span>}
       </header>
