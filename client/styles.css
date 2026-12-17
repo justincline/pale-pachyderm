@@ -154,6 +154,7 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .admin h2 { font-size: 1.25rem; }
 .admin-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .admin-header h1, .admin-header .event-name { flex: 1; font-weight: 750; min-width: 0; }
+.admin-header .event-name { flex-basis: 8em; } /* On a phone the buttons wrap below the name, not squash it. */
 .admin form.row, .row { display: flex; flex-direction: row; gap: 8px; align-items: center; }
 .row > input { flex: 1; }
 .row > button { flex: none; }

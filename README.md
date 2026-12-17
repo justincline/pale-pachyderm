@@ -68,7 +68,7 @@ This **erases the current game** and starts an 8-player one. It works whether or
 | Command | What it does |
 |---|---|
 | `npm run dev` | Server on :3000, Vite on :5173 (use the :5173 URLs) |
-| `npm test` | Engine and server tests |
+| `npm test` | Engine, server and client logic tests |
 | `npm run typecheck` | TypeScript check |
 
 The rules live in `shared/engine.ts`, which is pure. State is always `actions.reduce(applyAction, initialState(setup))`.

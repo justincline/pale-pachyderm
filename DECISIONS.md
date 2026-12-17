@@ -44,11 +44,13 @@ Choices made where PLAN.md was silent or ambiguous.
 
 ## Screen QR code
 - **Show QR** offers two targets: the TV display, and the admin so the operator can run the game from a phone or tablet. It is not shown on the TV, where anyone in the room could scan it.
+- On a phone the admin header's buttons wrap below the event name, which the extra button would otherwise squash.
 - No copy button: the clipboard API needs HTTPS, so the address is selectable text instead.
 - With no LAN address (or if the lookup fails), the code uses the address the page was opened on, and warns when that only works on this computer.
 - New dependencies: `qrcode` (with `@types/qrcode` for development) builds the code in the browser, so no internet is needed.
 
 ## Sounds
+- This changes PLAN.md, which left sound out (sections 9 and 13).
 - Only the TV display makes sound; the admin is silent.
 - Sounds are synthesized with Web Audio, so there are no audio files and the app works offline.
 - The move feed is indented so the sound button in the bottom-left corner does not cover it.
