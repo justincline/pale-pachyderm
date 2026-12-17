@@ -2,10 +2,10 @@ import Logo from '../components/Logo';
 import { useState } from 'react';
 import type { BroadcastPayload, Settings, StealBack } from '../../shared/types';
 import CategoryAdd from '../components/CategoryAdd';
-import ShareScreen from '../components/ShareScreen';
 import Sheet from '../components/Sheet';
 import ThemePicker from '../components/ThemePicker';
 import type { Send } from './Admin';
+import Menu from './Menu';
 
 interface Row { key: string; id?: string; name: string }
 interface Draft { name: string; settings: Settings; players: Row[] }
@@ -92,9 +92,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
       <header className="admin-header">
         <Logo />
         <h1>Set up the exchange</h1>
-        <a className="button" href="/how-to" target="_blank" rel="noreferrer">How to</a>
-        <a className="button" href="/display" target="_blank" rel="noreferrer">Open display</a>
-        <ShareScreen />
+        <Menu data={data} send={send} />
       </header>
 
       <section>
@@ -126,20 +124,22 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
         </label>
         <label className="rule">
           <span>Redemption round<small>The first player gets one last swap or keep, since they never had a chance to steal.</small></span>
-          <input type="checkbox" checked={s.redemptionRound} onChange={(e) => setting('redemptionRound', e.target.checked)} />
+          <input type="checkbox" role="switch" checked={s.redemptionRound} onChange={(e) => setting('redemptionRound', e.target.checked)} />
         </label>
       </section>
 
       <section>
-        <h2>Players ({draft.players.length})</h2>
+        <h2>Players, in turn order ({draft.players.length})</h2>
         <form className="row" onSubmit={(e) => { e.preventDefault(); createPlayers(); }}>
           <input type="number" inputMode="numeric" min={2} max={100} placeholder="How many?" aria-label="Number of players"
             value={count} onChange={(e) => setCount(e.target.value)} />
           <button type="submit" disabled={!count}>Create players</button>
         </form>
-        <ul className="rows">
+        <button type="button" disabled={!enough || busy} onClick={shuffle}>Shuffle the order</button>
+        <ol className="rows">
           {draft.players.map((p, i) => (
             <li key={p.key} className="row">
+              <span className="position" aria-hidden>{i + 1}</span>
               <input aria-label={`Player ${i + 1} name`} value={p.name} maxLength={60} placeholder={`Player ${i + 1}`}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => setDraft({ ...draft, players: draft.players.map((q) => (q.key === p.key ? { ...q, name: e.target.value } : q)) })}
@@ -148,7 +148,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
                 onClick={() => change({ ...draft, players: draft.players.filter((q) => q.key !== p.key) })}>✕</button>
             </li>
           ))}
-        </ul>
+        </ol>
         <button type="button" onClick={() => change({ ...draft, players: [...draft.players, newRow(`Player ${draft.players.length + 1}`)] })}>
           Add player
         </button>
@@ -156,7 +156,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
 
       <section>
         <h2>Gift categories</h2>
-        <ul className="rows">
+        <ul className="rows categories">
           {data.categories.map((c) => (
             <li key={c.id} className="row">
               <input className="emoji" aria-label={`Emoji for ${c.name}`} defaultValue={c.icon} key={`i${c.icon}`}
@@ -171,20 +171,10 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
         <CategoryAdd data={data} send={send} />
       </section>
 
-      <section>
-        <h2>Turn order</h2>
-        {enough ? (
-          <ol className="order">
-            {draft.players.map((p, i) => <li key={p.key}>{p.name || `Player ${i + 1}`}</li>)}
-          </ol>
-        ) : (
-          <p>Add at least 2 players.</p>
-        )}
-        <div className="row">
-          <button type="button" disabled={!enough || busy} onClick={shuffle}>Shuffle</button>
-          <button type="button" className="primary" disabled={!enough || busy} onClick={() => setConfirming(true)}>Start game</button>
-        </div>
-      </section>
+      <div className="bottom-bar">
+        <button type="button" className="primary" disabled={!enough || busy} onClick={() => setConfirming(true)}>Start game</button>
+        <p>{enough ? `${draft.players.length} players, ${draft.players.length} gifts` : 'Add at least 2 players'}</p>
+      </div>
 
       {confirming && (
         <Sheet title="Start the game?" onClose={() => setConfirming(false)}>

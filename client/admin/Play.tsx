@@ -1,23 +1,16 @@
 import Logo from '../components/Logo';
 import { useState } from 'react';
 import { giftName, playerName } from '../../shared/describe';
-import type { Action, BroadcastPayload, OffLimitsReason } from '../../shared/types';
+import type { Action, BroadcastPayload } from '../../shared/types';
 import Banner from '../components/Banner';
 import CategoryAdd from '../components/CategoryAdd';
 import CategoryChip from '../components/CategoryChip';
 import GiftCard from '../components/GiftCard';
 import Leaderboard from '../components/Leaderboard';
-import ShareScreen from '../components/ShareScreen';
 import Sheet from '../components/Sheet';
+import { stampFor } from '../components/tags';
 import type { Send } from './Admin';
 import Menu from './Menu';
-
-export const REASONS: Record<OffLimitsReason, string> = {
-  locked: 'Locked',
-  noStealBack: 'No steal-back',
-  chainLimit: 'No more steals this turn',
-  own: 'Already theirs',
-};
 
 function OpenSheet({ data, send, giftId, onSave, onClose }: { data: BroadcastPayload; send: Send; giftId: string; onSave: (a: Action) => void; onClose: () => void }) {
   const [name, setName] = useState('');
@@ -36,7 +29,8 @@ function OpenSheet({ data, send, giftId, onSave, onClose }: { data: BroadcastPay
           ))}
         </div>
         <CategoryAdd data={data} send={send} onAdded={setCategoryId} />
-        <button type="submit" className="primary wide" disabled={!ready}>Save</button>
+        {/* Stays in view above a phone keyboard. */}
+        <div className="save-bar"><button type="submit" className="primary wide" disabled={!ready}>Save</button></div>
       </form>
     </Sheet>
   );
@@ -72,9 +66,10 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
   };
 
   const lastSteal = game.stealsThisTurn > 0 ? [...game.history].reverse().find((h) => h.kind === 'steal') : undefined;
+  // Gift-number order, as on the TV: nothing jumps when the rules change.
   const opened = Object.keys(game.gifts)
     .filter((id) => game.gifts[id].opened)
-    .sort((a, b) => Number(moves.canSteal.includes(b)) - Number(moves.canSteal.includes(a)) || game.gifts[a].number - game.gifts[b].number);
+    .sort((a, b) => game.gifts[a].number - game.gifts[b].number);
   const max = data.event.settings.maxStealsPerTurn;
 
   return (
@@ -82,8 +77,6 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
       <header className="admin-header">
         <Logo />
         <span className="event-name">{data.event.name}</span>
-        <a className="button" href="/display" target="_blank" rel="noreferrer">Open display</a>
-        <ShareScreen />
         <Menu data={data} send={send} />
       </header>
 
@@ -93,8 +86,8 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
         <Banner tone="redemption" title={`Redemption: ${active} (first player)`}
           detail={held ? `${active} has the ${giftName(game, held)}. Swap it, or keep it.` : undefined} />
       ) : lastSteal ? (
-        <Banner tone="robbed" title={`${active} was robbed. ${active}'s move`}
-          detail={max === null ? `Turn ${game.turnIndex + 1} of ${game.order.length}` : `${game.stealsThisTurn} of ${max} steals used this turn`} />
+        <Banner tone="robbed" title={`${active} was robbed`}
+          detail={`Their move. ${max === null ? `Turn ${game.turnIndex + 1} of ${game.order.length}` : `${game.stealsThisTurn} of ${max} steals used this turn`}`} />
       ) : (
         <Banner title={`${active}'s turn`} detail={`Turn ${game.turnIndex + 1} of ${game.order.length}`} />
       )}
@@ -127,7 +120,8 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
             {opened.map((id) => {
               const off = moves.offLimits.find((o) => o.giftId === id);
               return (
-                <GiftCard key={id} data={data} giftId={id} off={!!off} badge={off && REASONS[off.reason]}
+                <GiftCard key={id} data={data} giftId={id} off={!!off}
+                  badge={off && (stampFor(game.gifts[id], off.reason, game.settings.stealBack) ?? 'Already theirs')}
                   onClick={off || busy ? undefined : () => setTaking(id)} />
               );
             })}
@@ -152,7 +146,10 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
         </Sheet>
       )}
 
-      <button type="button" className="whoops" disabled={busy || !data.lastAction} onClick={undo}>↶ Whoops</button>
+      <div className="bottom-bar">
+        <button type="button" className="whoops" disabled={busy || !data.lastAction} onClick={undo}>↶ Whoops</button>
+        <p>{data.lastAction ? `Undo: ${data.lastAction}` : 'Nothing to undo yet'}</p>
+      </div>
     </main>
   );
 }

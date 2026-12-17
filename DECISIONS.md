@@ -53,7 +53,7 @@ Choices made where PLAN.md was silent or ambiguous.
 - This changes PLAN.md, which left sound out (sections 9 and 13).
 - Only the TV display makes sound; the admin is silent.
 - Sounds are synthesized with Web Audio, so there are no audio files and the app works offline.
-- The move feed is indented so the sound button in the bottom-left corner does not cover it.
+- The sound button sits in the display's header, beside the turn count, where it covers nothing (it moved there in the redesign).
 - Off by default, since browsers block audio until someone clicks. The choice is remembered on that screen.
 - Ending the game takes priority over every other sound.
 - Whoops, Reset, skips, edits and moves missed while disconnected are silent.

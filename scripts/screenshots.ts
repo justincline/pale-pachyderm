@@ -106,6 +106,7 @@ await shot(phone, '/', 'home');
 await setup(NAMES, false);
 await shot(phone, '/admin', 'setup-phone', { full: true });
 await shot(phone, '/admin', 'setup-phone-top');
+await shot(phone, '/admin', 'setup-phone-rules', { then: () => phone.getByRole('switch').evaluate((el) => el.scrollIntoView({ block: 'center' })) });
 await shot(tv, '/display', 'tv-waiting');
 await shot(phone, '/how-to', 'how-to', { full: true });
 
@@ -113,6 +114,12 @@ await send('POST', '/start');
 await act(open(1), open(2), open(3), steal(1), open(4), open(5));
 await shot(phone, '/admin', 'phone-turn');
 await shot(phone, '/admin', 'phone-menu', { then: () => phone.getByRole('button', { name: 'Menu' }).click() });
+await shot(phone, '/admin', 'phone-screens', {
+  then: async () => {
+    await phone.getByRole('button', { name: 'Menu' }).click();
+    await phone.getByRole('button', { name: 'Screens' }).click();
+  },
+});
 const openSheet = (page: Page) => async () => {
   await page.getByRole('button', { name: /^Open gift/ }).first().click();
   await page.getByLabel('What is it?').fill('Scented candle');

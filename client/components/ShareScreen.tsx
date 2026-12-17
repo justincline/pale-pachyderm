@@ -8,8 +8,8 @@ const SCREENS = [
   { path: '/admin', name: 'Admin' },
 ] as const;
 
-/** Mounted only while the sheet is open, so the addresses are fetched fresh each time. */
-function ShareSheet({ onClose }: { onClose: () => void }) {
+/** "Screens" in the menu. Mounted only while open, so the addresses are fetched fresh each time. */
+export default function ShareSheet({ onClose }: { onClose: () => void }) {
   const [hosts, setHosts] = useState<string[]>([]);
   const [path, setPath] = useState<'/display' | '/admin'>('/display');
   const [index, setIndex] = useState(0);
@@ -33,7 +33,9 @@ function ShareSheet({ onClose }: { onClose: () => void }) {
   );
 
   return (
-    <Sheet title="Open on another screen" onClose={onClose}>
+    <Sheet title="Screens" onClose={onClose}>
+      <a className="button wide" href="/display" target="_blank" rel="noreferrer">Open the display in a new window</a>
+      <p>Or scan to open on another device:</p>
       <div className="chips" role="group" aria-label="Screen">
         {SCREENS.map((s) => chip(s.path, s.name, s.path === path, () => { setPath(s.path); setIndex(0); }))}
       </div>
@@ -48,15 +50,5 @@ function ShareSheet({ onClose }: { onClose: () => void }) {
         <p>This address only works on this computer. Connect it to Wi-Fi or a network cable first.</p>
       )}
     </Sheet>
-  );
-}
-
-export default function ShareScreen() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" onClick={() => setOpen(true)}>Show QR</button>
-      {open && <ShareSheet onClose={() => setOpen(false)} />}
-    </>
   );
 }

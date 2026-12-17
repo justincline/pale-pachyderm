@@ -41,7 +41,7 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
           <li>The game starts with six categories. Add more from <strong>More categories…</strong>, here or while opening a gift.</li>
           <li>Check the rules. They can't change once the game starts.</li>
           <li>Type how many players there are, tap <strong>Create players</strong>, then fill in the names.</li>
-          <li>Tap <strong>Shuffle</strong> until you're happy with the order, then <strong>Start game</strong>.</li>
+          <li>Tap <strong>Shuffle the order</strong> until you're happy with it, then <strong>Start game</strong>.</li>
         </ol>
         <p>Number the wrapped gifts 1, 2, 3 and so on to match the screen, one for each player.</p>
       </section>
@@ -75,15 +75,15 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
         <ol>
           <li>Plug in. Some MacBooks need a USB-C to HDMI adapter.</li>
           <li>In System Settings, then Displays, set the TV to extend the screen, not mirror it.</li>
-          <li>On the game screen, tap <strong>Open display</strong>, drag the new window to the TV and press Control, Command and F.</li>
+          <li>Tap <strong>⋯</strong>, then <strong>Screens</strong>, then <strong>Open the display in a new window</strong>. Drag it to the TV and press Control, Command and F.</li>
         </ol>
         <h3>Apple TV</h3>
         <p>On the Mac, open Control Center, then Screen Mirroring, and pick the Apple TV as an extended display. Then follow step 3 above.</p>
         <h3>Smart TV browser</h3>
         <p>On the same Wi-Fi, type the Display address shown when the app started. Some TV browsers are too old to work, so test it first.</p>
         <ul>
-          <li><strong>Smart TV, tablet or phone:</strong> on the admin page, tap <strong>Show QR</strong> and scan it, or type the address shown under the code.</li>
-          <li>For sound, click the speaker button in the bottom-left corner of the display once. Browsers keep pages silent until you do.</li>
+          <li><strong>Smart TV, tablet or phone:</strong> on the admin page, tap <strong>⋯</strong>, then <strong>Screens</strong>, and scan the code, or type the address shown under the code.</li>
+          <li>For sound, click the speaker button at the top right of the display once. Browsers keep pages silent until you do.</li>
         </ul>
         <p>Cut-off edges? Set the TV's picture size to Screen Fit or Just Scan.</p>
       </section>

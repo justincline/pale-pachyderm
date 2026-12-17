@@ -41,11 +41,11 @@ At the end, the screen shows the top 3 for Most stolen gift, Top thief and Most 
 
 ## Put it on the TV
 
-- **MacBook and HDMI cable (most reliable):** set the TV to extend the screen in System Settings → Displays, open the admin page, click **Open display**, drag that window to the TV and press ⌃⌘F. No Wi-Fi needed if you run the game from the MacBook.
+- **MacBook and HDMI cable (most reliable):** set the TV to extend the screen in System Settings → Displays, open the admin page, click **⋯ → Screens → Open the display in a new window**, drag that window to the TV and press ⌃⌘F. No Wi-Fi needed if you run the game from the MacBook.
 - **Apple TV:** it has no browser. From the Mac, use Control Center → Screen Mirroring as an extended display, then as above.
 - **Smart TV browser:** open the Display address on the same Wi-Fi. Older TV browsers may not work, so test first.
-- **Smart TV, tablet or phone:** on the admin page, tap **Show QR** and scan it, or type the address shown under the code.
-- For sound, click the speaker button in the bottom-left corner of the display once. Browsers keep pages silent until you do.
+- **Smart TV, tablet or phone:** on the admin page, tap **⋯ → Screens** and scan the code, or type the address shown under the code.
+- For sound, click the speaker button at the top right of the display once. Browsers keep pages silent until you do.
 
 Keep the Mac from sleeping with `caffeinate -dis npm start`, plugged in with the lid open.
 

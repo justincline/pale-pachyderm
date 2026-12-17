@@ -3,22 +3,23 @@ import { giftName, playerName } from '../../shared/describe';
 import type { BroadcastPayload } from '../../shared/types';
 import CategoryAdd from '../components/CategoryAdd';
 import CategoryChip, { iconFor } from '../components/CategoryChip';
+import ShareSheet from '../components/ShareScreen';
 import Sheet from '../components/Sheet';
 import ThemePicker from '../components/ThemePicker';
 import type { Send } from './Admin';
 
-type View = 'menu' | 'theme' | 'gifts' | 'players' | 'skip' | 'end' | 'reset' | { giftId: string };
+type View = 'menu' | 'theme' | 'gifts' | 'players' | 'skip' | 'end' | 'reset' | 'screens' | { giftId: string };
 
 export default function Menu({ data, send }: { data: BroadcastPayload; send: Send }) {
   const [view, setView] = useState<View | null>(null);
   const [confirm, setConfirm] = useState('');
-  const game = data.game!;
+  const game = data.game!; // Only the first two items are offered before the game starts.
   const close = () => { setView(null); setConfirm(''); };
   const item = (label: string, to: View, disabled = false) => (
     <button type="button" className="wide" disabled={disabled} onClick={() => setView(to)}>{label}</button>
   );
-  const waiting = game.phase === 'playing' ? game.order.slice(game.turnIndex + 1) : [];
-  const opened = Object.keys(game.gifts).filter((id) => game.gifts[id].opened);
+  const waiting = game?.phase === 'playing' ? game.order.slice(game.turnIndex + 1) : [];
+  const opened = game ? Object.keys(game.gifts).filter((id) => game.gifts[id].opened) : [];
 
   let title = 'Menu';
   let body = null;
@@ -26,12 +27,17 @@ export default function Menu({ data, send }: { data: BroadcastPayload; send: Sen
     body = (
       <>
         <a className="button wide" href="/how-to" target="_blank" rel="noreferrer" onClick={close}>How to run the game</a>
-        {item('Edit a gift', 'gifts', !opened.length)}
-        {item('Rename a player', 'players')}
-        {item('Change theme', 'theme')}
-        {item('Skip a player', 'skip', !waiting.length)}
-        {item('End game now', 'end', game.phase === 'finished')}
-        {item('Reset everything', 'reset')}
+        {item('Screens', 'screens')}
+        {game && (
+          <>
+            {item('Edit a gift', 'gifts', !opened.length)}
+            {item('Rename a player', 'players')}
+            {item('Change theme', 'theme')}
+            {item('Skip a player', 'skip', !waiting.length)}
+            {item('End game now', 'end', game.phase === 'finished')}
+            {item('Reset everything', 'reset')}
+          </>
+        )}
       </>
     );
   } else if (view === 'theme') {
@@ -110,7 +116,7 @@ export default function Menu({ data, send }: { data: BroadcastPayload; send: Sen
   return (
     <>
       <button type="button" className="icon-button" aria-label="Menu" onClick={() => setView('menu')}>⋯</button>
-      {view && <Sheet title={title} onClose={close}>{body}</Sheet>}
+      {view === 'screens' ? <ShareSheet onClose={close} /> : view && <Sheet title={title} onClose={close}>{body}</Sheet>}
     </>
   );
 }
