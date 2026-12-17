@@ -58,7 +58,7 @@ export default function Leaderboard({ data, reveal = 4 }: { data: BroadcastPaylo
         </ol>
       </section>
       <section className={`untouched ${shown(4)}`}>
-        <h2>Untouched</h2>
+        <h2>Never stolen</h2>
         {untouched.length > 0 && (
           <p>{big ? `${untouched.length} gifts were never stolen.` : untouched.map(gift).join(', ')}</p>
         )}

@@ -23,7 +23,7 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
 
       <section id="rules">
         <h2>Rules</h2>
-        <p>Everyone brings one wrapped gift. Players go in a random order. On your turn, do one of two things:</p>
+        <p>Everyone brings one wrapped gift. Players take turns in the order on the setup list, which <strong>Shuffle the order</strong> makes random. On your turn, do one of two things:</p>
         <ul>
           <li><strong>Open</strong> a wrapped gift. Your turn is over.</li>
           <li><strong>Steal</strong> an opened gift. The person you took it from now opens or steals.</li>

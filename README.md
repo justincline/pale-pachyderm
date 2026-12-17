@@ -37,7 +37,7 @@ To require a PIN for changes: `ADMIN_PIN=1234 npm start`. The display never need
 
 The game is saved in `data/game.db` after every move. If the server stops, run `npm start` again and it carries on where it was.
 
-At the end, the screen shows the top 3 for Most stolen gift, Top thief and Most robbed, the untouched gifts, and who went home with what.
+At the end, the screen shows the top 3 for Most stolen gift, Top thief and Most robbed, the gifts never stolen, and who went home with what.
 
 ## Put it on the TV
 

@@ -84,6 +84,7 @@ Choices the redesign plan left open:
 - The sound button moved to the TV header.
 - Mirror check, one thing removed per screen: tag icons (TV play), the rule above house rules (waiting), award top rules (finish), "their move" line (phone play), the player count (setup), the "Or scan" line (Screens).
 - Known gap: 30 players, or six 60-character gift names all tied, put the finish screen's smallest text at about 1.4 to 1.5vw, under the 1.6vw floor.
+- After a review: the finish heading "Untouched" is now "Never stolen", the undo text may take two lines, and player names on big walls are set at 1.6vw or more.
 - Dev-only dependency `playwright` takes the screenshots; new runtime dependency `@fontsource/kalam` bundles the face.
 
 ## Name
