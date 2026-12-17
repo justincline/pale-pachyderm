@@ -87,5 +87,9 @@ Choices the redesign plan left open:
 - After a review: the finish heading "Untouched" is now "Never stolen", the undo text may take two lines, and player names on big walls are set at 1.6vw or more.
 - Dev-only dependency `playwright` takes the screenshots; new runtime dependency `@fontsource/kalam` bundles the face.
 
+## Keep swapping
+- The redemption switch became Off, One swap or Keep swapping (`finalRound`). Saved games carry over.
+- In Keep swapping, locked gifts move in neither direction, the whole round is one turn for steal-back, and it ends by itself when the person choosing has nothing they may take. One swap is unchanged.
+
 ## Name
 - The app is called Pale Pachyderm (PLAN.md calls it White Elephant Manager). "White elephant" still names the game itself.

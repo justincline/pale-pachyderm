@@ -106,7 +106,7 @@ await shot(phone, '/', 'home');
 await setup(NAMES, false);
 await shot(phone, '/admin', 'setup-phone', { full: true });
 await shot(phone, '/admin', 'setup-phone-top');
-await shot(phone, '/admin', 'setup-phone-rules', { then: () => phone.getByRole('switch').evaluate((el) => el.scrollIntoView({ block: 'center' })) });
+await shot(phone, '/admin', 'setup-phone-rules', { then: () => phone.getByRole('combobox', { name: /^Redemption round/ }).evaluate((el) => el.scrollIntoView({ block: 'center' })) });
 await shot(tv, '/display', 'tv-waiting');
 await shot(phone, '/how-to', 'how-to', { full: true });
 

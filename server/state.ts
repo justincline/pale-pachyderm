@@ -26,12 +26,12 @@ function parseSettings(input: unknown): Settings {
   if (!limit(s.lockAfterSteals)) throw bad('lockAfterSteals must be 1–10 or null.');
   if (!limit(s.maxStealsPerTurn)) throw bad('maxStealsPerTurn must be 1–10 or null.');
   if (!['allowed', 'notSameTurn', 'never'].includes(s.stealBack as string)) throw bad('Unknown stealBack value.');
-  if (typeof s.redemptionRound !== 'boolean') throw bad('redemptionRound must be true or false.');
+  if (!['off', 'once', 'chain'].includes(s.finalRound as string)) throw bad('Unknown finalRound value.');
   return {
     lockAfterSteals: s.lockAfterSteals!,
     stealBack: s.stealBack!,
     maxStealsPerTurn: s.maxStealsPerTurn!,
-    redemptionRound: s.redemptionRound,
+    finalRound: s.finalRound!,
   };
 }
 

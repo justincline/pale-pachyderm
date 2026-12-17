@@ -82,6 +82,12 @@ function finish(state: GameState): GameState {
   return { ...state, phase: 'finished', activePlayerId: null, turnPlayerId: null, stealsThisTurn: 0 };
 }
 
+/** In a keep-swapping round a locked gift stays put, so its holder has no move either. */
+function canSwap(state: GameState): boolean {
+  const held = heldBy(state, state.activePlayerId!)!;
+  return !state.gifts[held].locked && Object.keys(state.gifts).some((id) => refusal(state, id) === null);
+}
+
 function requirePhase(state: GameState, phase: 'playing' | 'redemption') {
   if (state.phase !== phase) fail('wrongPhase', `That move is only allowed while ${phase === 'playing' ? 'the main round is on' : 'in the redemption round'}.`);
 }
@@ -109,9 +115,11 @@ export function applyAction(state: GameState, action: Action): GameState {
         history: [...state.history, { kind: 'open', actor: me, giftId: action.giftId }],
       };
       if (Object.values(gifts).every((g) => g.opened)) {
-        if (!state.settings.redemptionRound) return finish(next);
+        const { finalRound } = state.settings;
+        if (finalRound === 'off') return finish(next);
         const first = state.order[0];
-        return { ...next, phase: 'redemption', turnIndex: 0, turnPlayerId: first, activePlayerId: first };
+        const last: GameState = { ...next, phase: 'redemption', turnIndex: 0, turnPlayerId: first, activePlayerId: first };
+        return finalRound === 'chain' && !canSwap(last) ? finish(last) : last;
       }
       const turnIndex = state.turnIndex + 1;
       return { ...next, turnIndex, turnPlayerId: state.order[turnIndex], activePlayerId: state.order[turnIndex] };
@@ -147,7 +155,7 @@ export function applyAction(state: GameState, action: Action): GameState {
       const victim = gift.holderId!;
       const givenGiftId = heldBy(state, me)!;
       const after = taken(state, gift, me);
-      return finish({
+      const swapped: GameState = {
         ...state,
         gifts: {
           ...state.gifts,
@@ -158,7 +166,15 @@ export function applyAction(state: GameState, action: Action): GameState {
           ...state.history,
           { kind: 'swap', actor: me, victim, giftId: action.giftId, givenGiftId, stealCountAfter: after.stealCount, lockedNow: after.locked && !gift.locked },
         ],
-      });
+      };
+      if (state.settings.finalRound !== 'chain') return finish(swapped);
+      // The whole round counts as one turn for steal-back.
+      const blocked =
+        state.settings.stealBack === 'allowed'
+          ? state.blocked
+          : { ...state.blocked, [victim]: [...(state.blocked[victim] ?? []), action.giftId] };
+      const passed: GameState = { ...swapped, blocked, activePlayerId: victim };
+      return canSwap(passed) ? passed : finish(passed);
     }
 
     case 'KEEP': {

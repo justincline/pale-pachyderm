@@ -31,7 +31,12 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
         <p>A turn includes the whole chain of steals. It ends only when somebody opens a gift.</p>
         <p>Rules for this game:</p>
         <ul>{settingsSummary(data.event.settings).map((line) => <li key={line}>{line}</li>)}</ul>
-        <p>In the redemption round, the first player may swap their gift for another one that isn't locked, or keep it. Either choice ends the game.</p>
+        {data.event.settings.finalRound === 'once' && (
+          <p>In the redemption round, the first player may swap their gift for another one that isn't locked, or keep it. Either choice ends the game.</p>
+        )}
+        {data.event.settings.finalRound === 'chain' && (
+          <p>In the redemption round, the first player may swap or keep. After a swap, whoever received their old gift chooses the same way, until someone keeps or has nothing they can take. Locked gifts stay where they are: whoever holds one is safe and can't swap.</p>
+        )}
       </section>
 
       <section id="setup">

@@ -83,7 +83,7 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
       {game.phase === 'finished' ? (
         <Banner tone="done" title="Game over" detail="Press Whoops to take back the last move." />
       ) : redemption ? (
-        <Banner tone="redemption" title={`Redemption: ${active} (first player)`}
+        <Banner tone="redemption" title={`Redemption: ${active}${game.history.at(-1)?.kind === 'swap' ? '' : ' (first player)'}`}
           detail={held ? `${active} has the ${giftName(game, held)}. Swap it, or keep it.` : undefined} />
       ) : lastSteal ? (
         <Banner tone="robbed" title={`${active} was robbed`}
@@ -121,7 +121,7 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
               const off = moves.offLimits.find((o) => o.giftId === id);
               return (
                 <GiftCard key={id} data={data} giftId={id} off={!!off}
-                  badge={off && (stampFor(game.gifts[id], off.reason, game.settings.stealBack) ?? 'Already theirs')}
+                  badge={off && (stampFor(game.gifts[id], off.reason, redemption ? 'never' : game.settings.stealBack) ?? 'Already theirs')}
                   onClick={off || busy ? undefined : () => setTaking(id)} />
               );
             })}

@@ -1,17 +1,20 @@
 export type StealBack = 'allowed' | 'notSameTurn' | 'never';
 
+/** After the last open: nothing, one swap-or-keep, or swaps passed on until someone keeps. */
+export type FinalRound = 'off' | 'once' | 'chain';
+
 export interface Settings {
   lockAfterSteals: number | null;
   stealBack: StealBack;
   maxStealsPerTurn: number | null;
-  redemptionRound: boolean;
+  finalRound: FinalRound;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   lockAfterSteals: 3,
   stealBack: 'notSameTurn',
   maxStealsPerTurn: null,
-  redemptionRound: true,
+  finalRound: 'once',
 };
 
 /** Display-only look. Not a rule, so it can change at any time. */

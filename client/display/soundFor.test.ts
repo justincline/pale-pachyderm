@@ -29,7 +29,9 @@ describe('soundFor', () => {
     expect(soundFor(at(all.slice(0, 2)), at(all))).toBe('open'); // redemption follows
     expect(soundFor(at(all), at([...all, { type: 'KEEP' }]))).toBe('finish');
     expect(soundFor(at(all), at([...all, { type: 'SWAP', giftId: 'g2' }]))).toBe('finish');
-    const noRedemption = setup({ redemptionRound: false });
+    const chain = setup({ finalRound: 'chain' });
+    expect(soundFor(at(all, chain), at([...all, { type: 'SWAP', giftId: 'g2' }], chain))).toBe('steal');
+    const noRedemption = setup({ finalRound: 'off' });
     expect(soundFor(at(all.slice(0, 2), noRedemption), at(all, noRedemption))).toBe('finish');
     expect(soundFor(at([OPEN('g1')]), at([OPEN('g1'), { type: 'END_GAME' }]))).toBe('finish');
   });

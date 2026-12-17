@@ -21,6 +21,11 @@ export function openDb(path: string): DatabaseSync {
   }
   // Themes were first named after holidays.
   db.exec("UPDATE event SET theme = CASE theme WHEN 'christmas' THEN 'evergreen' WHEN 'hanukkah' THEN 'frost' ELSE theme END");
+  // The final round was first an on/off switch.
+  db.exec(`UPDATE event SET settings_json = json_remove(
+      json_set(settings_json, '$.finalRound', CASE WHEN json_extract(settings_json, '$.redemptionRound') THEN 'once' ELSE 'off' END),
+      '$.redemptionRound')
+    WHERE json_type(settings_json, '$.redemptionRound') IS NOT NULL`);
   if (!db.prepare('SELECT 1 FROM event').get()) seed(db);
   return db;
 }

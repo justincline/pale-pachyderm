@@ -155,6 +155,22 @@ describe('server', () => {
     expect((await call('PUT', '/api/setup', { name: 'x', settings: bad, players: [] })).status).toBe(400);
   });
 
+  it('rejects an unknown final round', async () => {
+    const bad = { ...DEFAULT_SETTINGS, finalRound: 'forever' };
+    expect((await call('PUT', '/api/setup', { name: 'x', settings: bad, players: [] })).status).toBe(400);
+  });
+
+  it.each([[true, 'once'], [false, 'off']])('carries a saved redemption switch (%s) over to %s', async (redemptionRound, finalRound) => {
+    await startGame();
+    await app.close();
+    const db = new DatabaseSync(join(dir, 'game.db'));
+    const { finalRound: _, ...rest } = DEFAULT_SETTINGS;
+    db.prepare('UPDATE event SET settings_json = ?').run(JSON.stringify({ ...rest, redemptionRound }));
+    db.close();
+    await boot();
+    expect((await state()).event.settings).toEqual({ ...DEFAULT_SETTINGS, finalRound });
+  });
+
   it('pushes state on connect and after every change', async () => {
     const socket = connect(base, { transports: ['websocket'] });
     const received: BroadcastPayload[] = [];

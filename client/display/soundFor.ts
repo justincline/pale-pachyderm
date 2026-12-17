@@ -12,6 +12,6 @@ export function soundFor(prev: GameState | null | undefined, next: GameState | n
   if (next.phase === 'finished') return 'finish';
   const entry = next.history.at(-1)!;
   if (entry.kind === 'open') return 'open';
-  if (entry.kind === 'steal') return entry.lockedNow ? 'lock' : 'steal';
+  if (entry.kind === 'steal' || entry.kind === 'swap') return entry.lockedNow ? 'lock' : 'steal';
   return null;
 }

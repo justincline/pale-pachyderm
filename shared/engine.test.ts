@@ -45,7 +45,7 @@ describe('flow', () => {
   });
 
   it('redemption off: finishes after the last open', () => {
-    const state = play(setup(3, { redemptionRound: false }), open('g1'), open('g2'), open('g3'));
+    const state = play(setup(3, { finalRound: 'off' }), open('g1'), open('g2'), open('g3'));
     expect(state.phase).toBe('finished');
   });
 
@@ -160,6 +160,42 @@ describe('redemption swap', () => {
   });
 });
 
+describe('keep swapping', () => {
+  const chain = (n: number, settings: Partial<Settings> = {}) => setup(n, { finalRound: 'chain', ...settings });
+  const allOpen = (n: number) => ids('g', n).map(open);
+
+  it('passes the choice to whoever received the gift, until someone keeps', () => {
+    let state = play(chain(4), ...allOpen(4), swap('g3'));
+    expect(state).toMatchObject({ phase: 'redemption', activePlayerId: 'p3' });
+    expect(state.gifts.g1.holderId).toBe('p3');
+    state = applyAction(state, swap('g4'));
+    expect(state).toMatchObject({ phase: 'redemption', activePlayerId: 'p4' });
+    state = applyAction(state, keep);
+    expect(state.phase).toBe('finished');
+    expect(state.history.at(-1)).toEqual({ kind: 'keep', actor: 'p4', giftId: 'g1' });
+  });
+
+  it('nobody can retake a gift lost in the round unless steal-back is allowed', () => {
+    for (const stealBack of ['notSameTurn', 'never'] as const) {
+      const state = play(chain(3, { stealBack }), ...allOpen(3), swap('g3'));
+      expect(errorCode(state, swap('g3'))).toBe('noStealBack');
+    }
+    const state = play(chain(3, { stealBack: 'allowed' }), ...allOpen(3), swap('g3'));
+    expect(errorCode(state, swap('g3'))).toBe('NO_ERROR');
+  });
+
+  it('ends by itself when the next person has nothing to take', () => {
+    const state = play(chain(2), ...allOpen(2), swap('g2'));
+    expect(state).toMatchObject({ phase: 'finished', activePlayerId: null });
+  });
+
+  it('a first player holding a locked gift has no final round', () => {
+    const state = play(chain(3, { lockAfterSteals: 1 }), open('g1'), open('g2'), steal('g1'), steal('g2'), open('g3'));
+    expect(state.phase).toBe('finished');
+    expect(state.gifts.g2.holderId).toBe('p1');
+  });
+});
+
 describe('illegal moves', () => {
   const s = setup(3);
   const start = initialState(s);
@@ -244,7 +280,7 @@ function randomGame(seed: number): { s: Setup; actions: Action[] } {
     lockAfterSteals: rand() < 0.2 ? null : 1 + Math.floor(rand() * 4),
     stealBack: (['allowed', 'notSameTurn', 'never'] as const)[Math.floor(rand() * 3)],
     maxStealsPerTurn: rand() < 0.5 ? null : 1 + Math.floor(rand() * 3),
-    redemptionRound: rand() < 0.7,
+    finalRound: (['off', 'once', 'chain'] as const)[Math.floor(rand() * 3)],
   });
   const actions: Action[] = [];
   let state = initialState(s);
@@ -322,7 +358,7 @@ describe('stats', () => {
 
   // Gifts g1..g4 stolen 3, 2, 1, 1 times and g5 never (locks off, steal-back on).
   const ladder = (counts: number[]) => {
-    const s = setup(counts.length + 1, { lockAfterSteals: null, stealBack: 'allowed', redemptionRound: false });
+    const s = setup(counts.length + 1, { lockAfterSteals: null, stealBack: 'allowed', finalRound: 'off' });
     const actions = counts.flatMap((n, i) => [open(`g${i + 1}`), ...Array.from({ length: n }, () => steal(`g${i + 1}`))]);
     // Each open leaves the next turn player empty-handed, so they can start the next round of steals.
     return stats(play(s, ...actions));

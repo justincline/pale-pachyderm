@@ -35,6 +35,9 @@ function Stage({ data }: { data: BroadcastPayload }) {
   const held = Object.keys(game.gifts).find((id) => game.gifts[id].holderId === game.activePlayerId);
   const stolen = game.stealsThisTurn > 0 ? game.history.findLastIndex((h) => h.kind === 'steal') : -1;
   const steal = game.history[stolen];
+  // In a keep-swapping round, the swap that handed the active player their gift.
+  const last = game.history.at(-1);
+  const passed = redemption && last?.kind === 'swap' ? last : undefined;
   const next = game.order.slice(game.turnIndex + 1, game.turnIndex + 4).map(who);
   const max = data.event.settings.maxStealsPerTurn;
 
@@ -43,7 +46,12 @@ function Stage({ data }: { data: BroadcastPayload }) {
       <div className={`hero${redemption ? ' redemption' : steal ? ' robbed' : ''}`} key={game.history.length}>
         <p className="kicker">{redemption ? 'Redemption round' : 'Now up'}</p>
         <h1 style={nameStyle(active)}>{active}</h1>
-        {redemption && <p className="shout">Swap or keep?{held && ` ${active} has the ${giftName(game, held)}.`}</p>}
+        {redemption && (
+          <p className="shout">
+            {passed && `${who(passed.actor)} took the ${giftName(game, passed.giftId)}. `}
+            Swap or keep?{held && ` ${active} has the ${giftName(game, held)}.`}
+          </p>
+        )}
         {steal?.kind === 'steal' && (
           <p className="shout">
             {who(steal.actor)} stole the {giftName(game, steal.giftId)} from {active}. {active} picks again.
@@ -52,7 +60,7 @@ function Stage({ data }: { data: BroadcastPayload }) {
         )}
       </div>
       {!redemption && <p className="next">{next.length ? `Up next: ${next.join(', ')}` : 'Last turn!'}</p>}
-      <Feed data={data} skip={stolen >= 0 ? stolen : undefined} />
+      <Feed data={data} skip={stolen >= 0 ? stolen : passed ? game.history.length - 1 : undefined} />
     </div>
   );
 }

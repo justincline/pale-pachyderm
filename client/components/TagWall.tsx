@@ -25,7 +25,7 @@ export default function TagWall({ data }: { data: BroadcastPayload }) {
         {ids.map((id) => {
           const gift = game.gifts[id];
           const reason = moves.offLimits.find((o) => o.giftId === id)?.reason;
-          const stamp = gift.opened ? stampFor(gift, reason, game.settings.stealBack) : undefined;
+          const stamp = gift.opened ? stampFor(gift, reason, game.phase === 'redemption' ? 'never' : game.settings.stealBack) : undefined;
           const kind = !gift.opened ? 'empty' : `${gift.locked ? 'locked' : ''}${reason === 'own' ? ' own' : ''}`;
           return (
             <li key={id} className={`hang ${kind}`} style={{ '--tilt': `${tiltFor(gift.number)}deg` } as CSSProperties}>

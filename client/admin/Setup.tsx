@@ -1,6 +1,6 @@
 import Logo from '../components/Logo';
 import { useState } from 'react';
-import type { BroadcastPayload, Settings, StealBack } from '../../shared/types';
+import type { BroadcastPayload, FinalRound, Settings, StealBack } from '../../shared/types';
 import CategoryAdd from '../components/CategoryAdd';
 import Sheet from '../components/Sheet';
 import ThemePicker from '../components/ThemePicker';
@@ -34,11 +34,23 @@ const STEAL_BACK: Record<StealBack, string> = {
   allowed: 'Right away is fine',
 };
 
+const FINAL_ROUND: Record<FinalRound, string> = {
+  off: 'Off',
+  once: 'One swap',
+  chain: 'Keep swapping',
+};
+
+const FINAL_ROUND_SUMMARY: Record<FinalRound, string> = {
+  off: 'No redemption round',
+  once: 'Redemption round at the end',
+  chain: 'Redemption round: swaps go on until someone keeps',
+};
+
 export const settingsSummary = (s: Settings) => [
   s.lockAfterSteals === null ? 'Gifts never lock' : `Gifts lock after ${s.lockAfterSteals} steals`,
   `Steal-back: ${STEAL_BACK[s.stealBack].toLowerCase()}`,
   s.maxStealsPerTurn === null ? 'No limit on steals per turn' : `At most ${s.maxStealsPerTurn} steals per turn`,
-  s.redemptionRound ? 'Redemption round at the end' : 'No redemption round',
+  FINAL_ROUND_SUMMARY[s.finalRound],
 ];
 
 function LimitSelect({ value, none, onChange }: { value: number | null; none: string; onChange: (v: number | null) => void }) {
@@ -126,8 +138,10 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
           <LimitSelect value={s.maxStealsPerTurn} none="Unlimited" onChange={(v) => setting('maxStealsPerTurn', v)} />
         </label>
         <label className="rule">
-          <span>Redemption round<small>The first player gets one last swap or keep, since they never had a chance to steal.</small></span>
-          <input type="checkbox" role="switch" checked={s.redemptionRound} onChange={(e) => setting('redemptionRound', e.target.checked)} />
+          <span>Redemption round<small>The first player gets a last swap or keep. With Keep swapping, whoever gets their gift chooses next.</small></span>
+          <select value={s.finalRound} onChange={(e) => setting('finalRound', e.target.value as FinalRound)}>
+            {Object.entries(FINAL_ROUND).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
         </label>
       </section>
 
