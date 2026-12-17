@@ -175,4 +175,28 @@ describe('server', () => {
     expect((await call('POST', '/api/shuffle')).status).toBe(401);
     expect((await call('POST', '/api/shuffle', undefined, { 'x-admin-pin': '1234' })).status).toBe(200);
   });
+
+  it('refuses writes that are not JSON, so other sites cannot send them', async () => {
+    await startGame();
+    await call('POST', '/api/actions', open('g1', 'c1'));
+    const before = await state();
+    for (const headers of [{}, { 'content-type': 'text/plain' }, { 'content-type': 'application/x-www-form-urlencoded' }] as Record<string, string>[]) {
+      const res = await fetch(base + '/api/undo', { method: 'POST', headers });
+      expect(res.status).toBe(415);
+      expect(((await res.json()) as { code: string }).code).toBe('contentType');
+    }
+    expect((await state()).game!.history).toEqual(before.game!.history);
+  });
+
+  it('accepts JSON writes with no body and with a charset', async () => {
+    await startGame();
+    await call('POST', '/api/actions', open('g1', 'c1'));
+    expect((await call('POST', '/api/undo')).status).toBe(200); // header, no body
+    const res = await fetch(base + '/api/actions', {
+      method: 'POST',
+      headers: { 'content-type': 'Application/JSON; charset=utf-8' },
+      body: JSON.stringify(open('g1', 'c1')),
+    });
+    expect(res.status).toBe(200);
+  });
 });

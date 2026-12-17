@@ -20,6 +20,14 @@ export function createApp({ dbPath, pin }: { dbPath: string; pin?: string }) {
   app.use(express.json());
   app.get('/api/state', (_req, res) => void res.json(store.payload()));
 
+  // Writes must be JSON: a browser then preflights other sites' requests, which are never approved.
+  // Not req.is(), which returns null for a write with no body.
+  app.use('/api', (req, res, next) => {
+    const type = (req.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+    if (req.method === 'GET' || type === 'application/json') return next();
+    res.status(415).json({ code: 'contentType', message: 'Send writes as JSON.' });
+  });
+
   if (pin) {
     app.use('/api', (req, res, next) => {
       if (req.method === 'GET' || req.get('x-admin-pin') === pin) return next();
