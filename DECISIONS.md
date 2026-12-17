@@ -31,8 +31,8 @@ Choices made where PLAN.md was silent or ambiguous.
 - Extra files beyond the planned layout: `shared/describe.ts` (move sentences), `shared/stats.ts`, `server/config.ts`, `components/Leaderboard.tsx`, `components/Sheet.tsx`, `display/useFit.ts`, `scripts/seed-demo.ts`.
 
 ## Themes (added after the original spec)
-- Three themes: Christmas (default), Hanukkah, Confetti. The choice is saved with the event and applies to the admin, the display and the home page.
-- It is display data, not a rule: it can change mid-game, is outside the action log (Whoops does not touch it), and `PATCH /api/theme` sets it. A reset returns it to Christmas.
+- Four themes: Evergreen (default), Frost, Confetti, Stone (muted). They hint at seasons by colour only: no holiday names or symbols. The choice is saved with the event and applies to the admin, the display and the home page.
+- It is display data, not a rule: it can change mid-game, is outside the action log (Whoops does not touch it), and `PATCH /api/theme` sets it. A reset returns it to Evergreen. Themes saved under the earlier holiday names are carried over.
 - To add a theme: one entry in `THEMES` (`shared/types.ts`) and one colour block in `client/styles.css`.
 
 ## Top 3 leaderboard (changes PLAN.md section 5)

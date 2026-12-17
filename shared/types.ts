@@ -16,9 +16,10 @@ export const DEFAULT_SETTINGS: Settings = {
 
 /** Display-only look. Not a rule, so it can change at any time. */
 export const THEMES = [
-  { id: 'christmas', name: 'Christmas', emoji: '🎄' },
-  { id: 'hanukkah', name: 'Hanukkah', emoji: '🕎' },
-  { id: 'confetti', name: 'Confetti', emoji: '🎉' },
+  { id: 'evergreen', name: 'Evergreen' },
+  { id: 'frost', name: 'Frost' },
+  { id: 'confetti', name: 'Confetti' },
+  { id: 'stone', name: 'Stone' },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]['id'];

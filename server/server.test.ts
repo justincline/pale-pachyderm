@@ -115,14 +115,14 @@ describe('server', () => {
     expect(s.players).toEqual([]);
   });
 
-  it('theme: defaults to christmas, changes during play, survives a restart, rejects unknown', async () => {
-    expect((await state()).event.theme).toBe('christmas');
+  it('theme: defaults to evergreen, changes during play, survives a restart, rejects unknown', async () => {
+    expect((await state()).event.theme).toBe('evergreen');
     await startGame();
-    expect((await call('PATCH', '/api/theme', { theme: 'hanukkah' })).body.event.theme).toBe('hanukkah');
+    expect((await call('PATCH', '/api/theme', { theme: 'frost' })).body.event.theme).toBe('frost');
     expect((await call('PATCH', '/api/theme', { theme: 'beige' })).status).toBe(400);
     await app.close();
     await boot();
-    expect((await state()).event.theme).toBe('hanukkah');
+    expect((await state()).event.theme).toBe('frost');
   });
 
   it('keeps a game saved before themes existed', async () => {
@@ -134,7 +134,19 @@ describe('server', () => {
     await boot();
     const s = await state();
     expect(s.status).toBe('playing');
-    expect(s.event.theme).toBe('christmas');
+    expect(s.event.theme).toBe('evergreen');
+  });
+
+  it.each([['christmas', 'evergreen'], ['hanukkah', 'frost']])('carries a saved %s theme over to %s, and resets to evergreen', async (old, renamed) => {
+    await app.close();
+    const db = new DatabaseSync(join(dir, 'game.db'));
+    // As an earlier version left it: old value, and 'christmas' as the column default.
+    db.exec("ALTER TABLE event DROP COLUMN theme; ALTER TABLE event ADD COLUMN theme TEXT NOT NULL DEFAULT 'christmas'");
+    db.prepare('UPDATE event SET theme = ?').run(old);
+    db.close();
+    await boot();
+    expect((await state()).event.theme).toBe(renamed);
+    expect((await call('POST', '/api/reset', { confirm: 'RESET' })).body.event.theme).toBe('evergreen');
   });
 
   it('rejects bad settings', async () => {

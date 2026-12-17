@@ -8,7 +8,7 @@ export default function ThemePicker({ value, onPick }: { value: ThemeId; onPick:
           aria-pressed={t.id === value} onClick={() => onPick(t.id)}>
           {/* data-theme on the swatch gives it that theme's own colours. */}
           <span className="swatch" data-theme={t.id} aria-hidden />
-          {t.emoji} {t.name}
+          {t.name}
         </button>
       ))}
     </div>

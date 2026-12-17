@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { describeEntry, giftName, playerName } from '../../shared/describe';
-import { THEMES, type BroadcastPayload } from '../../shared/types';
+import type { BroadcastPayload } from '../../shared/types';
 import GiftCard from '../components/GiftCard';
 import Leaderboard from '../components/Leaderboard';
 import { useFit } from './useFit';
@@ -105,7 +105,7 @@ export default function Display({ data, connected }: { data: BroadcastPayload; c
   return (
     <main className="display">
       <header>
-        <span className="event-name">{THEMES.find((t) => t.id === data.event.theme)?.emoji} {data.event.name}</span>
+        <span className="event-name">{data.event.name}</span>
         {game?.phase === 'playing' && <span className="turn">Turn {game.turnIndex + 1} / {game.order.length}</span>}
       </header>
 

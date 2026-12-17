@@ -3,8 +3,8 @@
   color-scheme: dark;
 }
 
-/* ---------- Themes. Christmas is the default. ---------- */
-:root, [data-theme='christmas'] {
+/* ---------- Themes. Evergreen is the default. ---------- */
+:root, [data-theme='evergreen'] {
   --bg: #07231c;
   --surface: #11382d;
   --edge: #3d6b5c;
@@ -20,7 +20,7 @@
   --off: #9db0a8;
   --disabled: #5d7268;
 }
-[data-theme='hanukkah'] {
+[data-theme='frost'] {
   --bg: #071a3d;
   --surface: #102e66;
   --edge: #4670b8;
@@ -51,6 +51,22 @@
   --faded: #d9c8f2;
   --off: #b3a6c6;
   --disabled: #76619a;
+}
+[data-theme='stone'] {
+  --bg: #272b2e;
+  --surface: #353b3f;
+  --edge: #687278;
+  --line: #485056;
+  --paper: #ebe9e4;
+  --ink: #202427;
+  --ink-soft: #4d555a;
+  --accent: #6f5a6b;
+  --highlight: #cfc0a0;
+  --ribbon: #cfc0a0;
+  --soft: #b3c2b8;
+  --faded: #c3c8c9;
+  --off: #9a9d9d;
+  --disabled: #656c70;
 }
 :root { color: var(--paper); background: var(--bg); }
 * { box-sizing: border-box; }
