@@ -4,7 +4,10 @@ import { describeEntry, giftName, playerName } from '../../shared/describe';
 import type { BroadcastPayload } from '../../shared/types';
 import Leaderboard from '../components/Leaderboard';
 import TagWall from '../components/TagWall';
+import { tiltFor } from '../components/tags';
+import { settingsSummary } from '../admin/Setup';
 import { useFit } from './useFit';
+import { useReveal } from './useReveal';
 import { useSounds } from './useSounds';
 
 const SOUND_LABELS = { off: '🔇 Sound off', on: '🔊 Sound on', blocked: '🔇 Tap for sound' };
@@ -54,27 +57,46 @@ function Stage({ data }: { data: BroadcastPayload }) {
   );
 }
 
+/** During setup the room can watch the order reshuffle and read the rules. */
+function Waiting({ data }: { data: BroadcastPayload }) {
+  const ref = useFit<HTMLDivElement>();
+  return (
+    <div className="waiting" ref={ref}>
+      <h1>{data.event.name}</h1>
+      <ol className="name-tags">
+        {data.players.map((p, i) => (
+          <li key={p.id} style={{ '--tilt': `${tiltFor(i + 1)}deg` } as CSSProperties}>
+            <span className="order-number">{i + 1}</span> {p.name}
+          </li>
+        ))}
+      </ol>
+      <section className="house-rules">
+        <h2>House rules</h2>
+        <ul>{settingsSummary(data.event.settings).map((line) => <li key={line}>{line}</li>)}</ul>
+      </section>
+    </div>
+  );
+}
+
 export default function Display({ data, connected }: { data: BroadcastPayload; connected: boolean }) {
   const { game } = data;
   const { state, toggle } = useSounds(game);
-  const setupRef = useFit<HTMLDivElement>();
+  const reveal = useReveal(game);
   const finishRef = useFit<HTMLDivElement>();
   return (
     <main className="display">
       <header>
         <Logo />
-        <span className="event-name">{data.event.name}</span>
+        {/* The waiting screen shows the name large instead. */}
+        <span className="event-name">{game && data.event.name}</span>
         <button type="button" className="sound-toggle" aria-pressed={state === 'on'} onClick={toggle}>{SOUND_LABELS[state]}</button>
         {game?.phase === 'playing' && <span className="turn">Turn {game.turnIndex + 1} of {game.order.length}</span>}
       </header>
 
       {!game ? (
-        <div className="waiting" ref={setupRef}>
-          <h1>Getting ready…</h1>
-          <ul>{data.players.map((p) => <li key={p.id}>{p.name}</li>)}</ul>
-        </div>
+        <Waiting data={data} />
       ) : game.phase === 'finished' ? (
-        <div className="finished" ref={finishRef}><Leaderboard data={data} /></div>
+        <div className="finished" ref={finishRef}><Leaderboard data={data} reveal={reveal} /></div>
       ) : (
         <div className={`play-area${Object.keys(game.gifts).length > 20 ? ' dense' : ''}`}>
           <Stage data={data} />

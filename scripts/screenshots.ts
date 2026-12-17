@@ -84,6 +84,11 @@ async function shot(page: Page, path: string, name: string, options: { full?: bo
     const el = document.querySelector('.wall .tag-text strong');
     return el ? parseFloat(getComputedStyle(el).fontSize) : null;
   });
+  const finish = await page.evaluate(() => {
+    const el = document.querySelector('.finished .leaderboard h2');
+    return el ? parseFloat(getComputedStyle(el).fontSize) : null;
+  });
+  if (finish !== null && name.match(/finished/) && !name.startsWith('theme')) console.log(`${name}: smallest text ${((finish / 1920) * 100).toFixed(2)}vw`);
   if (small !== null && name.match(/^(tv-turn|big-wall|long-tv)$/)) console.log(`${name}: gift names at ${((small / 1920) * 100).toFixed(2)}vw`);
 }
 

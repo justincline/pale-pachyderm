@@ -211,27 +211,32 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .qr-url { font-size: 1.3rem; font-weight: 600; text-align: center; word-break: break-all; user-select: all; }
 @media (min-width: 700px) { .scrim { align-items: center; } .sheet { border-radius: 18px; } }
 
-/* ---------- Leaderboard ---------- */
-.leaderboard { display: flex; flex-direction: column; gap: 1em; }
-.awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: 0.8em; }
-.award { background: var(--paper); color: var(--ink); border-radius: 0.8em; padding: 1em; border-top: 0.5em solid var(--accent); }
-.admin .award { gap: 6px; }
-.award h2 { font-size: 1.05em; }
-.award ul { list-style: none; line-height: 1.2; overflow-wrap: anywhere; }
-.places { list-style: none; display: flex; flex-direction: column; gap: 0.6em; margin-top: 0.5em; }
-.places > li { display: flex; gap: 0.5em; align-items: flex-start; }
-.places > li > div { min-width: 0; }
-.places ul { display: flex; flex-wrap: wrap; column-gap: 0.8em; font-size: 1.15em; font-weight: 600; }
-.places p { font-size: 0.9em; color: var(--ink-soft); }
-.places .first ul { font-size: 1.5em; font-weight: 600; }
-.medal { font-size: 1.5em; line-height: 1.1; }
-.award ul.many { display: flex; flex-wrap: wrap; column-gap: 1em; margin-top: 0.4em; font-weight: 600; }
-.award > ul { margin-top: 0.4em; font-size: 1.15em; font-weight: 600; }
-.award > ul.many { font-size: 1em; }
-.nobody { font-size: 1.8em; font-weight: 600; }
-.take-home { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14em), 1fr)); gap: 0.6em; }
-.take-home li { display: flex; flex-direction: column; background: var(--surface); border-radius: 0.6em; padding: 0.6em 0.8em; overflow-wrap: anywhere; }
-.take-home strong { color: var(--highlight); }
+/* ---------- Leaderboard: winners set large on the page, take-home as gift tags ---------- */
+.leaderboard { display: flex; flex-direction: column; gap: 1.2em; }
+.awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr)); gap: 1.2em; align-items: start; }
+.award { border-top: 0.15em solid var(--twine); padding-top: 0.6em; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.admin .award, .admin .homes, .admin .untouched { gap: 4px; }
+.leaderboard h2 { font-size: 1em; color: var(--soft); }
+.winner { list-style: none; font-size: 2.2em; font-weight: 600; line-height: 1.1; margin: 0.1em 0; }
+.winner.crowd { font-size: 1.3em; display: flex; flex-wrap: wrap; column-gap: 0.8em; }
+.tally { font-size: 1em; color: var(--highlight); }
+.runner { font-size: 1em; color: var(--faded); margin-top: 0.3em; }
+.untouched p { color: var(--faded); }
+.take-home { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 9.5em), 1fr)); gap: 0.8em 0.6em; padding: 0.4em 0; }
+.take-home li {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.1em; min-width: 0; rotate: var(--tilt);
+  background: var(--paper); color: var(--ink); text-align: center; padding: 1.3em 0.4em 0.6em;
+  clip-path: polygon(0.8em 0, calc(100% - 0.8em) 0, 100% 0.8em, 100% 100%, 0 100%, 0 0.8em);
+  overflow-wrap: break-word; hyphens: auto;
+}
+.take-home li::before { content: ''; position: absolute; top: 0.4em; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--bg); }
+.take-home .to { font-size: 1em; font-weight: 600; color: var(--ink-soft); }
+.take-home .what { max-width: 100%; font-family: var(--tag-hand); font-size: 1.1em; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.finished .big { gap: 0.6em; }
+.finished .big .take-home { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.4em 0.3em; }
+.finished .big .take-home li { padding: 1.1em 0.15em 0.3em; }
+.waiting-turn { visibility: hidden; }
+.finished .award.shown, .finished .homes.shown { animation: arrive 600ms ease-out; }
 
 /* ---------- Display (TV). Nothing here is smaller than 1.6vw. ---------- */
 .display { height: 100vh; overflow: hidden; display: flex; flex-direction: column; gap: 1.6vh; padding: 2vh 2.5vw; font-size: 1.6vw; }
@@ -306,13 +311,20 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin-top: auto; padding: 0.4em 0.6em 0.8em; }
 .pile .wrapped { width: 3.8em; height: 3.8em; margin: 0 -0.1em; box-shadow: 0 0 0 0.1em var(--bg); }
 .pile.many .wrapped { width: 2.6em; height: 2.6em; }
-.waiting { --fit: 1; flex: 1; min-height: 0; overflow: hidden; text-align: center; display: flex; flex-direction: column; justify-content: safe center; gap: 4vh; font-size: calc(2.2vw * var(--fit)); }
-.waiting h1 { font-size: 3em; }
-.waiting ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6em; }
-.waiting li { background: var(--paper); color: var(--ink); border-radius: 999px; padding: 0.2em 0.9em; font-weight: 600; }
-.finished { --fit: 1; flex: 1; min-height: 0; overflow: hidden; font-size: calc(1.45vw * var(--fit)); }
-.finished .awards { grid-template-columns: repeat(4, 1fr); }
-.finished .take-home { grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); }
+.waiting { --fit: 1; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; gap: 4vh; font-size: calc(2.2vw * var(--fit)); padding: 0 2vw; }
+.waiting h1 { font-size: 3em; font-stretch: 85%; }
+.name-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.7em 0.6em; }
+.name-tags li {
+  position: relative; rotate: var(--tilt); background: var(--paper); color: var(--ink); font-weight: 600; padding: 0.35em 0.8em 0.35em 1.5em; overflow-wrap: anywhere;
+  clip-path: polygon(0.7em 0, 100% 0, 100% 100%, 0.7em 100%, 0 calc(100% - 0.7em), 0 0.7em);
+}
+.name-tags li::before { content: ''; position: absolute; left: 0.5em; top: calc(50% - 0.22em); width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--bg); }
+.order-number { color: var(--ink-soft); margin-right: 0.3em; }
+.house-rules { border-top: 0.2vw solid var(--twine); padding-top: 2vh; }
+.house-rules h2 { font-size: 1em; color: var(--soft); }
+.house-rules ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3em 2em; margin-top: 0.4em; }
+.finished { --fit: 1; flex: 1; min-height: 0; overflow: hidden; font-size: calc(1.9vw * var(--fit)); padding: 0 0.3em; }
+.finished .awards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .reconnecting { position: fixed; right: 1vw; bottom: 1vh; display: flex; align-items: center; gap: 0.5em; color: var(--highlight); font-size: max(14px, 1.6vw); }
 .reconnecting::before { content: ''; width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--highlight); }
 .sound-toggle { flex: none; font-size: max(14px, 1.6vw); opacity: 0.35; }
@@ -323,6 +335,7 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .pulse { animation: pulse 600ms ease-out; }
 .snap { animation: snap 450ms cubic-bezier(0.2, 1.6, 0.4, 1); }
 .hero.robbed .shout { animation: pulse 600ms ease-out; transform-origin: left; }
+@keyframes arrive { from { opacity: 0; transform: scale(0.94); } }
 @keyframes flip { from { transform: rotateY(90deg); } }
 @keyframes pulse { 30% { transform: scale(1.06); filter: brightness(1.15) saturate(1.6); } }
 @keyframes snap { from { transform: scale(0.75) rotate(-3deg); } }
@@ -350,7 +363,6 @@ button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 :root[data-theme='confetti'] .tag.off { background: var(--off); }
 :root[data-theme='confetti'] .award:nth-child(2) { border-top-color: #ff8a1f; }
 :root[data-theme='confetti'] .award:nth-child(3) { border-top-color: #19c6a8; }
-:root[data-theme='confetti'] .award:nth-child(4) { border-top-color: #3d7bff; }
 
 /* ---------- How-to page ---------- */
 .howto { max-width: 42em; margin: 0 auto; padding: 16px 16px 60px; font-size: 17px; line-height: 1.5; display: flex; flex-direction: column; gap: 28px; }
