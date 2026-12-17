@@ -14,7 +14,7 @@ export default function App() {
   if (path !== '/admin' && path !== '/display' && path !== '/how-to') {
     return (
       <main className="home">
-        <h1>White Elephant</h1>
+        <h1>Pale Pachyderm</h1>
         <a className="button primary" href="/admin">Run the game</a>
         <a className="button" href="/display">Open the TV display</a>
         <a className="button" href="/how-to">How to run it</a>

@@ -53,6 +53,7 @@ describe('server', () => {
   it('starts in setup with seeded categories', async () => {
     const s = await state();
     expect(s.status).toBe('setup');
+    expect(s.event.name).toBe('Pale Pachyderm');
     expect(s.game).toBeNull();
     expect(s.categories.map((c) => c.name)).toEqual(
       ['Gift Card', 'Gag', 'Drinks', 'Food', 'Home', 'Games', 'Wearable', 'Gadget', 'Nice', 'Other'],

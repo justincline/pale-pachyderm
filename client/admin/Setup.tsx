@@ -17,7 +17,7 @@ const fromData = (data: BroadcastPayload): Draft => ({
 });
 
 const toBody = (d: Draft) => ({
-  name: d.name.trim() || 'White Elephant',
+  name: d.name.trim() || 'Pale Pachyderm',
   settings: d.settings,
   players: d.players.map((p, i) => ({ id: p.id, name: p.name.trim() || `Player ${i + 1}` })),
 });

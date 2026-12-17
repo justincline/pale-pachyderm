@@ -31,7 +31,7 @@ export function openDb(path: string): DatabaseSync {
 
 export function seed(db: DatabaseSync) {
   db.prepare("INSERT INTO event(id, name, settings_json, status, created_at, theme) VALUES (1, ?, ?, ?, ?, 'evergreen')").run(
-    'White Elephant', JSON.stringify(DEFAULT_SETTINGS), 'setup', new Date().toISOString(),
+    'Pale Pachyderm', JSON.stringify(DEFAULT_SETTINGS), 'setup', new Date().toISOString(),
   );
   const insert = db.prepare('INSERT INTO categories VALUES (?, ?, ?, ?)');
   SEED_CATEGORIES.forEach(([icon, name], i) => insert.run(`c${i + 1}`, name, icon, i));

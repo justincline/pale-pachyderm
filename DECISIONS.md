@@ -39,3 +39,6 @@ Choices made where PLAN.md was silent or ambiguous.
 - Most stolen gift, Top thief and Most robbed list the top 3 places, not only the winner.
 - Ties share a place and use up the ones after it (two firsts are followed by third), so a big tie can fill the card on its own.
 - Zero never places: with no steals the card says "Nobody!". Untouched is unchanged.
+
+## Name
+- The app is called Pale Pachyderm (PLAN.md calls it White Elephant Manager). "White elephant" still names the game itself.

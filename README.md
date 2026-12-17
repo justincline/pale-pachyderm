@@ -1,4 +1,4 @@
-# White Elephant Manager
+# Pale Pachyderm
 
 A local web app for running one white elephant gift exchange. One person enters moves on a laptop, tablet or phone; a TV shows the room what is going on. Everything runs on one machine on your home network.
 
