@@ -228,10 +228,22 @@ input[type='checkbox'][role='switch']:checked {
 .award { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 .admin .award, .admin .homes, .admin .untouched { gap: 4px; }
 .leaderboard h2 { font-size: 1em; color: var(--soft); }
-.winner { list-style: none; font-size: 2.2em; font-weight: 600; line-height: 1.1; margin: 0.1em 0; }
-.winner.crowd { font-size: 1.3em; display: flex; flex-wrap: wrap; column-gap: 0.8em; }
-.tally { font-size: 1em; color: var(--highlight); }
-.runner { font-size: 1em; color: var(--faded); margin-top: 0.3em; }
+.award header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6em; }
+.award .unit { color: var(--highlight); }
+.places { list-style: none; padding: 0; }
+/* Medal, names, count: the counts line up, so places compare straight down. */
+.places > li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; column-gap: 0.4em; align-items: baseline; padding: 0.25em 0; }
+.places > li + li { border-top: 1px solid color-mix(in srgb, var(--faded) 40%, transparent); }
+.places ul { list-style: none; padding: 0; font-weight: 600; line-height: 1.2; }
+.places ul li + li { margin-top: 0.25em; }
+.places ul.crowd li { margin-top: 0; }
+.places .medal { font-size: 1.4em; line-height: 1; }
+.places > .first .medal { font-size: 2em; margin-left: -0.15em; }
+.places ul.crowd { display: flex; flex-wrap: wrap; gap: 0.25em 0.8em; }
+.places .value { color: var(--highlight); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.places > .first ul, .nobody { font-size: 2.2em; font-weight: 600; line-height: 1.1; }
+.places > .first ul.crowd { font-size: 1.3em; }
+.places > .first .value { font-size: 1.6em; }
 .untouched p { color: var(--faded); }
 .take-home { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 9.5em), 1fr)); gap: 0.8em 0.6em; padding: 0.4em 0; }
 .take-home li {

@@ -4,7 +4,7 @@ import type { Award, BroadcastPayload } from '../../shared/types';
 import { iconFor } from './CategoryChip';
 import { tiltFor } from './tags';
 
-const ORDINALS = ['1st', '2nd', '3rd'];
+const MEDALS = [['🥇', '1st'], ['🥈', '2nd'], ['🥉', '3rd']];
 
 /** `reveal` is how many parts to show, in order: most robbed, top thief, most stolen gift, then the rest. */
 export default function Leaderboard({ data, reveal = 4 }: { data: BroadcastPayload; reveal?: number }) {
@@ -18,26 +18,32 @@ export default function Leaderboard({ data, reveal = 4 }: { data: BroadcastPaylo
   // More than this and the TV cannot show every tag and name at a readable size, so it trims the extras.
   const big = board.takeHome.length > 16;
 
-  const award = (step: number, title: string, places: Award, name: (id: string) => string, units: [string, string]) => {
-    const tally = (value: number, ids: string[]) => `${value} ${units[value === 1 ? 0 : 1]}${ids.length > 1 ? ' each' : ''}`;
-    const [first, ...rest] = places;
-    return (
-      <section className={`award ${shown(step)}`}>
+  const award = (step: number, title: string, places: Award, name: (id: string) => string, units: [string, string]) => (
+    <section className={`award ${shown(step)}`}>
+      <header>
         <h2>{title}</h2>
-        {first ? (
-          <>
-            <ul className={`winner${first.ids.length > 2 || first.ids.map(name).join('').length > 30 ? ' crowd' : ''}`}>{first.ids.map((id) => <li key={id}>{name(id)}</li>)}</ul>
-            <p className="tally">{tally(first.value, first.ids)}</p>
-            {rest.map(({ rank, value, ids }) => (
-              <p className="runner" key={rank}>{ORDINALS[rank - 1]}: {ids.map(name).join(', ')} ({tally(value, ids)})</p>
-            ))}
-          </>
-        ) : (
-          <p className="winner">Nobody!</p>
-        )}
-      </section>
-    );
-  };
+        {places.length > 0 && <span className="unit" aria-hidden>{units[1]}</span>}
+      </header>
+      {places.length > 0 ? (
+        <ol className="places">
+          {places.map(({ rank, value, ids }) => {
+            const [medal, ordinal] = MEDALS[rank - 1];
+            // A long tie shares lines, so it cannot push the TV's text much smaller.
+            const crowd = ids.length > 3 || (rank === 1 && (ids.length > 2 || ids.map(name).join('').length > 30));
+            return (
+              <li key={rank} className={rank === 1 ? 'first' : undefined}>
+                <span className="medal" role="img" aria-label={ordinal}>{medal}</span>
+                <ul className={crowd ? 'crowd' : undefined}>{ids.map((id) => <li key={id}>{name(id)}</li>)}</ul>
+                <span className="value" aria-label={`${value} ${units[value === 1 ? 0 : 1]}${ids.length > 1 ? ' each' : ''}`}>{value}</span>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <p className="nobody">Nobody!</p>
+      )}
+    </section>
+  );
 
   return (
     <div className={`leaderboard${big ? ' big' : ''}`}>
