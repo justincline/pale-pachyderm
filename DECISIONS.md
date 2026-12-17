@@ -48,5 +48,13 @@ Choices made where PLAN.md was silent or ambiguous.
 - With no LAN address (or if the lookup fails), the code uses the address the page was opened on, and warns when that only works on this computer.
 - New dependencies: `qrcode` (with `@types/qrcode` for development) builds the code in the browser, so no internet is needed.
 
+## Sounds
+- Only the TV display makes sound; the admin is silent.
+- Sounds are synthesized with Web Audio, so there are no audio files and the app works offline.
+- The move feed is indented so the sound button in the bottom-left corner does not cover it.
+- Off by default, since browsers block audio until someone clicks. The choice is remembered on that screen.
+- Ending the game takes priority over every other sound.
+- Whoops, Reset, skips, edits and moves missed while disconnected are silent.
+
 ## Name
 - The app is called Pale Pachyderm (PLAN.md calls it White Elephant Manager). "White elephant" still names the game itself.

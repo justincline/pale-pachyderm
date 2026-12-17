@@ -82,6 +82,7 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
         <p>On the same Wi-Fi, type the Display address shown when the app started. Some TV browsers are too old to work, so test it first.</p>
         <ul>
           <li><strong>Smart TV, tablet or phone:</strong> on the admin page, tap <strong>Show QR</strong> and scan it, or type the address shown under the code.</li>
+          <li>For sound, click the speaker button in the bottom-left corner of the display once. Browsers keep pages silent until you do.</li>
         </ul>
         <p>Cut-off edges? Set the TV's picture size to Screen Fit or Just Scan.</p>
       </section>

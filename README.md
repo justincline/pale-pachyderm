@@ -45,6 +45,7 @@ At the end, the screen shows the top 3 for Most stolen gift, Top thief and Most 
 - **Apple TV:** it has no browser. From the Mac, use Control Center → Screen Mirroring as an extended display, then as above.
 - **Smart TV browser:** open the Display address on the same Wi-Fi. Older TV browsers may not work, so test first.
 - **Smart TV, tablet or phone:** on the admin page, tap **Show QR** and scan it, or type the address shown under the code.
+- For sound, click the speaker button in the bottom-left corner of the display once. Browsers keep pages silent until you do.
 
 Keep the Mac from sleeping with `caffeinate -dis npm start`, plugged in with the lid open.
 

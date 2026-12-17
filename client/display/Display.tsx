@@ -5,6 +5,9 @@ import type { BroadcastPayload } from '../../shared/types';
 import GiftCard from '../components/GiftCard';
 import Leaderboard from '../components/Leaderboard';
 import { useFit } from './useFit';
+import { useSounds } from './useSounds';
+
+const SOUND_LABELS = { off: '🔇 Sound off', on: '🔊 Sound on', blocked: '🔇 Tap for sound' };
 
 const BADGES = { locked: '🔒 Locked', noStealBack: '🚫 No steal-back', chainLimit: '✋ No more steals this turn', own: '' };
 
@@ -101,6 +104,7 @@ function Hero({ data }: { data: BroadcastPayload }) {
 
 export default function Display({ data, connected }: { data: BroadcastPayload; connected: boolean }) {
   const { game } = data;
+  const { state, toggle } = useSounds(game);
   const setupRef = useFit<HTMLDivElement>();
   const finishRef = useFit<HTMLDivElement>();
   return (
@@ -127,6 +131,7 @@ export default function Display({ data, connected }: { data: BroadcastPayload; c
       )}
 
       {!connected && <div className="reconnecting">reconnecting…</div>}
+      <button type="button" className="sound-toggle" aria-pressed={state === 'on'} onClick={toggle}>{SOUND_LABELS[state]}</button>
     </main>
   );
 }
