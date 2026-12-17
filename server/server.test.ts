@@ -56,7 +56,7 @@ describe('server', () => {
     expect(s.event.name).toBe('Pale Pachyderm');
     expect(s.game).toBeNull();
     expect(s.categories.map((c) => c.name)).toEqual(
-      ['Gift Card', 'Gag', 'Drinks', 'Food', 'Home', 'Games', 'Wearable', 'Gadget', 'Nice', 'Other'],
+      ['Gift Card', 'Drinks', 'Food', 'Home', 'Gag', 'Other'],
     );
   });
 
@@ -236,5 +236,14 @@ describe('server', () => {
     expect(res.status).toBe(200);
     expect(Array.isArray(res.body.hosts)).toBe(true);
     expect(res.body.hosts.every((h: unknown) => typeof h === 'string' && !String(h).startsWith('127.'))).toBe(true);
+  });
+
+  it('adds a category during play, and Whoops keeps it', async () => {
+    await startGame();
+    const added = (await call('POST', '/api/categories', { name: 'Books', icon: '📚' })).body as BroadcastPayload;
+    const books = added.categories.at(-1)!;
+    expect((await call('POST', '/api/actions', open('g1', books.id))).status).toBe(200);
+    const undone = (await call('POST', '/api/undo')).body as BroadcastPayload;
+    expect(undone.categories.at(-1)).toEqual(books);
   });
 });

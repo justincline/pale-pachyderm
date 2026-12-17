@@ -1,6 +1,7 @@
 import Logo from '../components/Logo';
 import { useState } from 'react';
 import type { BroadcastPayload, Settings, StealBack } from '../../shared/types';
+import CategoryAdd from '../components/CategoryAdd';
 import ShareScreen from '../components/ShareScreen';
 import Sheet from '../components/Sheet';
 import ThemePicker from '../components/ThemePicker';
@@ -167,16 +168,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
             </li>
           ))}
         </ul>
-        <form className="row" onSubmit={async (e) => {
-          e.preventDefault();
-          const form = e.currentTarget;
-          const { icon, name } = Object.fromEntries(new FormData(form));
-          if (await send('POST', '/categories', { icon, name })) form.reset();
-        }}>
-          <input className="emoji" name="icon" required placeholder="🎲" aria-label="New category emoji" />
-          <input name="name" required maxLength={24} placeholder="Short name" aria-label="New category name" />
-          <button type="submit">Add</button>
-        </form>
+        <CategoryAdd data={data} send={send} />
       </section>
 
       <section>

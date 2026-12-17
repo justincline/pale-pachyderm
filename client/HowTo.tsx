@@ -38,6 +38,7 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
         <h2>Set up</h2>
         <ol>
           <li>Enter the event name and pick a theme.</li>
+          <li>The game starts with six categories. Add more from <strong>More categories…</strong>, here or while opening a gift.</li>
           <li>Check the rules. They can't change once the game starts.</li>
           <li>Type how many players there are, tap <strong>Create players</strong>, then fill in the names.</li>
           <li>Tap <strong>Shuffle</strong> until you're happy with the order, then <strong>Start game</strong>.</li>

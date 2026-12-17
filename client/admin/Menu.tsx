@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { giftName, playerName } from '../../shared/describe';
 import type { BroadcastPayload } from '../../shared/types';
+import CategoryAdd from '../components/CategoryAdd';
 import CategoryChip, { iconFor } from '../components/CategoryChip';
 import Sheet from '../components/Sheet';
 import ThemePicker from '../components/ThemePicker';
@@ -59,6 +60,7 @@ export default function Menu({ data, send }: { data: BroadcastPayload; send: Sen
               onClick={() => void send('PATCH', `/gifts/${view.giftId}`, { categoryId: c.id })} />
           ))}
         </div>
+        <CategoryAdd data={data} send={send} onAdded={(categoryId) => void send('PATCH', `/gifts/${view.giftId}`, { categoryId })} />
         <button type="submit" className="primary wide">Save name</button>
       </form>
     );

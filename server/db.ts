@@ -1,12 +1,8 @@
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { STARTER_CATEGORIES } from '../shared/categories';
 import { DEFAULT_SETTINGS } from '../shared/types';
-
-const SEED_CATEGORIES = [
-  ['🎁', 'Gift Card'], ['😂', 'Gag'], ['🍷', 'Drinks'], ['🍫', 'Food'], ['🏠', 'Home'],
-  ['🎮', 'Games'], ['👕', 'Wearable'], ['🔧', 'Gadget'], ['✨', 'Nice'], ['❓', 'Other'],
-];
 
 export function openDb(path: string): DatabaseSync {
   mkdirSync(dirname(path), { recursive: true });
@@ -34,7 +30,7 @@ export function seed(db: DatabaseSync) {
     'Pale Pachyderm', JSON.stringify(DEFAULT_SETTINGS), 'setup', new Date().toISOString(),
   );
   const insert = db.prepare('INSERT INTO categories VALUES (?, ?, ?, ?)');
-  SEED_CATEGORIES.forEach(([icon, name], i) => insert.run(`c${i + 1}`, name, icon, i));
+  STARTER_CATEGORIES.forEach(({ icon, name }, i) => insert.run(`c${i + 1}`, name, icon, i));
 }
 
 /** Runs fn atomically. */

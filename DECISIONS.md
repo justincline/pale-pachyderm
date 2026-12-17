@@ -58,5 +58,11 @@ Choices made where PLAN.md was silent or ambiguous.
 - Ending the game takes priority over every other sound.
 - Whoops, Reset, skips, edits and moves missed while disconnected are silent.
 
+## Categories (changes PLAN.md's seed list)
+- A new or reset game starts with six. Thirteen more, or your own, come from **More categories…** on the setup screen, when opening a gift and when editing one. A saved game keeps what it has.
+- Typing a name the game already has selects that category instead of adding a second one.
+- Added categories are not part of the move log, so Whoops keeps them. Renaming and deleting stay on the setup screen.
+- The lists are in `shared/categories.ts`.
+
 ## Name
 - The app is called Pale Pachyderm (PLAN.md calls it White Elephant Manager). "White elephant" still names the game itself.

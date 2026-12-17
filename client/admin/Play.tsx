@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { giftName, playerName } from '../../shared/describe';
 import type { Action, BroadcastPayload, OffLimitsReason } from '../../shared/types';
 import Banner from '../components/Banner';
+import CategoryAdd from '../components/CategoryAdd';
 import CategoryChip from '../components/CategoryChip';
 import GiftCard from '../components/GiftCard';
 import Leaderboard from '../components/Leaderboard';
@@ -18,7 +19,7 @@ export const REASONS: Record<OffLimitsReason, string> = {
   own: 'Already theirs',
 };
 
-function OpenSheet({ data, giftId, onSave, onClose }: { data: BroadcastPayload; giftId: string; onSave: (a: Action) => void; onClose: () => void }) {
+function OpenSheet({ data, send, giftId, onSave, onClose }: { data: BroadcastPayload; send: Send; giftId: string; onSave: (a: Action) => void; onClose: () => void }) {
   const [name, setName] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const ready = name.trim() && categoryId;
@@ -34,6 +35,7 @@ function OpenSheet({ data, giftId, onSave, onClose }: { data: BroadcastPayload; 
             <CategoryChip key={c.id} category={c} selected={c.id === categoryId} onClick={() => setCategoryId(c.id)} />
           ))}
         </div>
+        <CategoryAdd data={data} send={send} onAdded={setCategoryId} />
         <button type="submit" className="primary wide" disabled={!ready}>Save</button>
       </form>
     </Sheet>
@@ -134,7 +136,7 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
       )}
 
       {opening && moves.canOpen.includes(opening) && (
-        <OpenSheet data={data} giftId={opening} onSave={act} onClose={() => setOpening(null)} />
+        <OpenSheet data={data} send={send} giftId={opening} onSave={act} onClose={() => setOpening(null)} />
       )}
       {taking && moves.canSteal.includes(taking) && (
         <Sheet title={redemption ? 'Confirm swap' : 'Confirm steal'} onClose={() => setTaking(null)}>

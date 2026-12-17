@@ -29,7 +29,7 @@ To require a PIN for changes: `ADMIN_PIN=1234 npm start`. The display never need
 
 ## On the night
 
-1. Set the event name, theme (Evergreen, Frost, Confetti or Stone; changeable later from the ⋯ menu), rules, players and categories. Changes save as you go.
+1. Set the event name, theme (Evergreen, Frost, Confetti or Stone; changeable later from the ⋯ menu), rules, players and categories. Changes save as you go. The game starts with six categories; add more from **More categories…**, here or while opening a gift.
 2. **Shuffle** as often as you like, then **Start game**.
 3. Tap a wrapped number to open a gift, or tap an opened gift to steal it.
 4. **Whoops** takes back the last move, as many times as you need.
