@@ -10,17 +10,20 @@ import Menu from './Menu';
 interface Row { key: string; id?: string; name: string }
 interface Draft { name: string; settings: Settings; players: Row[] }
 
+const DEFAULT_NAME = 'Pale Pachyderm';
+
 let keys = 0;
 const newRow = (name: string, id?: string): Row => ({ key: `row${++keys}`, id, name });
 
 const fromData = (data: BroadcastPayload): Draft => ({
-  name: data.event.name,
+  // The default name shows as the placeholder, so there is nothing to delete before typing.
+  name: data.event.name === DEFAULT_NAME ? '' : data.event.name,
   settings: data.event.settings,
   players: data.players.map((p) => newRow(p.name, p.id)),
 });
 
 const toBody = (d: Draft) => ({
-  name: d.name.trim() || 'Pale Pachyderm',
+  name: d.name.trim() || DEFAULT_NAME,
   settings: d.settings,
   players: d.players.map((p, i) => ({ id: p.id, name: p.name.trim() || `Player ${i + 1}` })),
 });
@@ -97,7 +100,7 @@ export default function Setup({ data, send }: { data: BroadcastPayload; send: Se
 
       <section>
         <h2>Event name</h2>
-        <input aria-label="Event name" value={draft.name} maxLength={80}
+        <input aria-label="Event name" value={draft.name} placeholder={DEFAULT_NAME} maxLength={80}
           onChange={(e) => setDraft({ ...draft, name: e.target.value })} onBlur={() => void save(draft)} />
       </section>
 
