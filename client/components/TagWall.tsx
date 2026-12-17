@@ -36,7 +36,7 @@ export default function TagWall({ data }: { data: BroadcastPayload }) {
               ) : (
                 <span className="peg">{gift.number}</span>
               )}
-              {gift.locked && <span className="knot" aria-hidden />}
+              {gift.locked && <span className="knot" aria-hidden><i /></span>}
               {stamp && <span className="stamp">{stamp}</span>}
             </li>
           );

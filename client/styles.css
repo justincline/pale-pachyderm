@@ -128,7 +128,7 @@ input[type='checkbox'] { width: 44px; height: 44px; min-height: 44px; accent-col
 .tag::before { content: ''; position: absolute; left: 0.6em; top: calc(50% - 0.3em); width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--bg); }
 .tag-icon { font-size: 1.7em; line-height: 1; }
 .tag-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.tag-text strong { font-family: var(--tag-hand); font-weight: 700; font-size: 1.1em; line-height: 1.15; overflow-wrap: anywhere; }
+.tag-text strong { font-family: var(--tag-hand); font-weight: 700; font-size: 1.1em; line-height: 0.95; overflow-wrap: anywhere; }
 .tag-holder { color: var(--ink-soft); overflow-wrap: anywhere; }
 .dots .unused { color: color-mix(in srgb, var(--twine) 65%, var(--ink)); }
 .dots { color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; font-weight: 600; }
@@ -242,7 +242,7 @@ input[type='checkbox'][role='switch']:checked {
 }
 .take-home li::before { content: ''; position: absolute; top: 0.4em; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--bg); }
 .take-home .to { font-size: 1em; font-weight: 600; color: var(--ink-soft); }
-.take-home .what { max-width: 100%; font-family: var(--tag-hand); font-size: 1.1em; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.take-home .what { max-width: 100%; font-family: var(--tag-hand); font-size: 1.1em; font-weight: 700; line-height: 0.95; overflow-wrap: anywhere; }
 .finished .big { gap: 0.6em; }
 .finished .big .take-home { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.4em 0.3em; }
 .finished .big .take-home li { padding: 1.1em 0.15em 0.3em; }
@@ -286,7 +286,7 @@ input[type='checkbox'][role='switch']:checked {
   clip-path: polygon(0.8em 0, calc(100% - 0.8em) 0, 100% 0.8em, 100% 100%, 0 100%, 0 0.8em);
 }
 .wall .tag::before { left: calc(50% - 0.3em); top: 0.3em; }
-.wall .tag-text strong { font-size: 1em; line-height: 1.1; }
+.wall .tag-text strong { font-size: 1em; line-height: 0.95; }
 .wall .tag-text strong.long { font-size: 0.85em; }
 .wall .tag-text > * { hyphens: auto; overflow-wrap: break-word; }
 .wall .tag-holder { font-size: 0.85em; line-height: 1.2; font-weight: 600; }
@@ -299,7 +299,8 @@ input[type='checkbox'][role='switch']:checked {
 .dense .hang { padding: 0.75em 0.12em 0.15em; }
 .dense .wall .tag { padding: 0.9em 0.05em 0.2em; column-gap: 0.2em; }
 .dense .garland { row-gap: 0; }
-.dense .wall .tag-text strong, .dense .wall .tag-holder { line-height: 1.02; }
+.dense .wall .tag-text strong { line-height: 0.95; }
+.dense .wall .tag-holder { line-height: 1.02; }
 .dense .hero h1 { font-size: min(6vw, 13vh, calc(42vw / var(--len, 6))); }
 .peg { display: block; text-align: center; font-size: 0.8em; color: var(--twine); }
 .pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin-top: auto; padding: 0.4em 0.6em 0.8em; }
@@ -331,9 +332,11 @@ input[type='checkbox'][role='switch']:checked {
 }
 .hang:not(.empty)::after { content: ''; position: absolute; z-index: 1; left: calc(50% - 0.05em); top: 0.4em; height: 1.2em; width: 0.1em; background: var(--twine); }
 .knot { position: absolute; z-index: 2; left: calc(50% - 0.55em); top: 1.2em; width: 1.1em; height: 0.6em; rotate: var(--tilt); }
-.knot::before, .knot::after { content: ''; position: absolute; left: 0; top: 0.2em; width: 1.1em; height: 0.24em; border-radius: 0.11em; background: var(--twine); box-shadow: 0 0 0 0.04em var(--ink); }
+.knot::before, .knot::after, .knot i { content: ''; position: absolute; left: 0; top: 0.2em; width: 1.1em; height: 0.24em; border-radius: 0.11em; background: var(--twine); box-shadow: 0 0 0 0.04em var(--ink); }
 .knot::before { rotate: 32deg; }
 .knot::after { rotate: -32deg; }
+/* The third strand: a short, nearly upright wrap over the crossing, so it reads as a knot and not an X. */
+.knot i { z-index: 1; left: 0.2em; top: 0.14em; width: 0.7em; height: 0.36em; border-radius: 0.18em; rotate: 98deg; }
 .dense .hang::before { height: 0.5em; }
 .dense .hang:not(.empty)::after { top: 0.25em; height: 0.9em; }
 .dense .knot { top: 0.8em; }
