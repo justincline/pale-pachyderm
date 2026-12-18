@@ -191,10 +191,25 @@ input[type='checkbox'][role='switch']:checked {
 .banner p { margin-top: 4px; }
 .admin .banner.long h1 { font-size: 1.35rem; }
 .keep { min-height: 72px; font-size: 1.3rem; }
-.wrapped-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
-.wrapped-grid .wrapped { aspect-ratio: 1; font-size: 1rem; }
+/* Wrapped gifts are interchangeable until opened, so they are small and out of the way: the steal list is what gets used. */
+.wrapped-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.wrapped-grid .wrapped { height: 44px; font-size: 0.9rem; }
+.wrapped-grid .wrapped span { min-width: 1.7em; height: 1.7em; }
 .play .badge { rotate: -3deg; }
 .tag-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+/* On a phone the steal list is two columns. The tag-text wrapper is dissolved so its parts can sit on the tag's own grid:
+   icon beside the name, then holder and steal dots on one line (the holder starts under the icon, for room), then any stamp. */
+@media (max-width: 599px) {
+  .play .tag-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .play .tag-list .tag { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.4em; align-items: center; padding: 0.5em 0.6em 0.5em 1.5em; font-size: 0.95em; }
+  .play .tag-list .tag-text { display: contents; }
+  .play .tag-list .tag-icon { grid-row: 1; font-size: 1.4em; }
+  .play .tag-list .tag-text strong { grid-column: 2 / -1; grid-row: 1; }
+  .play .tag-list .tag-holder { grid-column: 1 / 3; grid-row: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .play .tag-list .dots { grid-column: 3; grid-row: 2; font-size: 0.85em; } /* A long row of dots (a high lock limit) wraps to two lines. */
+  .play .tag-list .dots { white-space: normal; overflow-wrap: anywhere; max-width: 5.2em; text-align: right; line-height: 1.1; }
+  .play .tag-list .badge { grid-column: 1 / -1; grid-row: 3; }
+}
 
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 12px;

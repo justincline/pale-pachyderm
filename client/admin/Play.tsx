@@ -1,5 +1,5 @@
 import Logo from '../components/Logo';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { giftName, playerName } from '../../shared/describe';
 import type { Action, BroadcastPayload } from '../../shared/types';
 import Banner from '../components/Banner';
@@ -42,6 +42,14 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
   const [opening, setOpening] = useState<string | null>(null);
   const [taking, setTaking] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Every move, and every Whoops, changes who is up. The banner saying so is at the top, so go back to it.
+  const turnMoves = game.history.length;
+  const seen = useRef(turnMoves);
+  useEffect(() => {
+    if (seen.current !== turnMoves) window.scrollTo({ top: 0 });
+    seen.current = turnMoves;
+  }, [turnMoves]);
 
   const who = (id: string | null) => playerName(data.players, id);
   const active = who(game.activePlayerId);
