@@ -14,7 +14,6 @@
   --ink-soft: #3f5a50;
   --accent: #c8243c;
   --highlight: #e9b949;
-  --ribbon: #e9b949;
   --twine: #b49a6c;
   --soft: #93e6b8;
   --faded: #b9cfc5;
@@ -31,7 +30,6 @@
   --ink-soft: #3d5480;
   --accent: #1d5fd1;
   --highlight: #8fd3ff;
-  --ribbon: #e3ebf7;
   --twine: #8ea3c8;
   --soft: #b4cdfa;
   --faded: #c0d0ee;
@@ -48,7 +46,6 @@
   --ink-soft: #5a4378;
   --accent: #d6136f;
   --highlight: #ffd93d;
-  --ribbon: #ffd93d;
   --twine: #b79ad9;
   --soft: #5ef2d6;
   --faded: #d9c8f2;
@@ -65,7 +62,6 @@
   --ink-soft: #4d555a;
   --accent: #6f5a6b;
   --highlight: #cfc0a0;
-  --ribbon: #cfc0a0;
   --twine: #a89d86;
   --soft: #b3c2b8;
   --faded: #c3c8c9;
@@ -138,19 +134,12 @@ input[type='checkbox'] { width: 44px; height: 44px; min-height: 44px; accent-col
 .tag.off .dots, .tag.off .dots .unused { color: var(--ink); }
 button.tag:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--accent); }
 
-.wrapped {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 0.3em;
-  padding: 0;
-  background:
-    linear-gradient(90deg, transparent 43%, var(--ribbon) 43% 57%, transparent 57%),
-    linear-gradient(transparent 43%, var(--ribbon) 43% 57%, transparent 57%),
-    var(--wrap, var(--accent));
-}
-.wrapped span { display: grid; place-items: center; min-width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--paper); color: var(--ink); font-weight: 600; }
+.wrapped { display: grid; place-items: center; border: 0; padding: 0; background: none; }
+/* Boxes are sized in units of --s per drawing unit, so a box keeps its proportions at any size. */
+.gift-box { --s: 0.06em; width: calc(var(--vw) * var(--s)); height: calc(var(--vh) * var(--s)); overflow: visible; }
+/* A hard, faint shadow with no blur: the box and tag shapes are clipped, so the shadow goes on their container. */
+.garland, .tag-list, .take-home, .name-tags { filter: drop-shadow(0.12em 0.14em 0 rgb(0 0 0 / 0.28)); }
+.pile .gift-box, .wrapped-grid .gift-box { filter: drop-shadow(0.05em 0.06em 0 rgb(0 0 0 / 0.2)); }
 
 /* ---------- Admin ---------- */
 .admin { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(130px + env(safe-area-inset-bottom)); font-size: 17px; }
@@ -192,9 +181,10 @@ input[type='checkbox'][role='switch']:checked {
 .admin .banner.long h1 { font-size: 1.35rem; }
 .keep { min-height: 72px; font-size: 1.3rem; }
 /* Wrapped gifts are interchangeable until opened, so they are small and out of the way: the steal list is what gets used. */
-.wrapped-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
-.wrapped-grid .wrapped { height: 44px; font-size: 0.9rem; }
-.wrapped-grid .wrapped span { min-width: 1.7em; height: 1.7em; }
+.wrapped-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+.wrapped-grid .wrapped { height: 60px; }
+.wrapped-grid .gift-box { --s: 0.7px; }
+.wrapped:disabled { opacity: 0.5; }
 .play .badge { rotate: -3deg; }
 .tag-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
 /* On a phone the steal list is two columns. The tag-text wrapper is dissolved so its parts can sit on the tag's own grid:
@@ -329,10 +319,10 @@ input[type='checkbox'][role='switch']:checked {
 .dense .wall .tag-text strong { line-height: 0.95; }
 .dense .wall .tag-holder { font-size: 0.9em; line-height: 1.02; }
 .dense .hero h1 { font-size: min(6vw, 13vh, calc(42vw / var(--len, 6))); }
-.peg { display: block; text-align: center; font-size: 0.8em; color: var(--twine); }
+.peg { display: block; width: 0.5em; height: 0.5em; margin: 0.2em auto 0; border-radius: 50%; background: var(--twine); opacity: 0.6; }
 .pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin-top: auto; padding: 0.4em 0.6em 0.8em; }
-.pile .wrapped { width: 3.8em; height: 3.8em; margin: 0 -0.1em; box-shadow: 0 0 0 0.1em var(--bg); }
-.pile.many .wrapped { width: 2.6em; height: 2.6em; }
+.pile .gift-box { --s: 0.075em; margin: 0 -0.1em; }
+.pile.many .gift-box { --s: 0.052em; margin: 0 -0.08em; }
 .waiting { --fit: 1; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; gap: 4vh; font-size: calc(2.2vw * var(--fit)); padding: 0 2vw; }
 .waiting h1 { font-size: 3em; font-stretch: 85%; }
 .name-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.7em 0.6em; }
@@ -388,15 +378,11 @@ input[type='checkbox'][role='switch']:checked {
 .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--paper); background: conic-gradient(var(--bg) 0 33%, var(--accent) 0 66%, var(--highlight) 0); }
 [data-theme='confetti'].swatch { background: conic-gradient(#d6136f 0 20%, #ff8a1f 0 40%, #ffd93d 0 60%, #19c6a8 0 80%, #3d7bff 0); }
 
-/* ---------- Confetti: each gift gets its own colour, by gift number. ---------- */
+/* ---------- Confetti: each tag gets its own colour, by gift number. ---------- */
 :root[data-theme='confetti'] body {
   background-image: radial-gradient(#ff5fa255 3px, transparent 4px), radial-gradient(#5ef2d655 3px, transparent 4px), radial-gradient(#ffd93d55 2px, transparent 3px);
   background-size: 137px 149px, 181px 163px, 101px 113px;
 }
-:root[data-theme='confetti'] .wrapped[data-tone='1'] { --wrap: #e8690b; }
-:root[data-theme='confetti'] .wrapped[data-tone='2'] { --wrap: #0f9d86; }
-:root[data-theme='confetti'] .wrapped[data-tone='3'] { --wrap: #7a3ff2; }
-:root[data-theme='confetti'] .wrapped[data-tone='4'] { --wrap: #2767e8; }
 :root[data-theme='confetti'] .tag[data-tone='0'] { background: #ffdcee; }
 :root[data-theme='confetti'] .tag[data-tone='1'] { background: #ffe6c7; }
 :root[data-theme='confetti'] .tag[data-tone='2'] { background: #d2f8ee; }

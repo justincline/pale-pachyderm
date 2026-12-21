@@ -75,7 +75,7 @@ describe('server', () => {
     s = (await call('POST', '/api/actions', { type: 'STEAL', giftId: 'g1' })).body;
     expect(s.lastAction).toBe('Sam stole the Speaker from Alex (1/3)');
     s = (await call('POST', '/api/undo')).body;
-    expect(s.lastAction).toBe('Alex opened #1: Speaker');
+    expect(s.lastAction).toBe('Alex opened the Speaker');
     expect(s.game!.gifts.g1.stealCount).toBe(0);
 
     await call('PATCH', '/api/gifts/g1', { name: 'Big Speaker' });

@@ -121,7 +121,7 @@ await shot(phone, '/admin', 'phone-screens', {
   },
 });
 const openSheet = (page: Page) => async () => {
-  await page.getByRole('button', { name: /^Open gift/ }).first().click();
+  await page.getByRole('button', { name: /^Open a gift/ }).first().click();
   await page.getByLabel('What is it?').fill('Scented candle');
 };
 await shot(phone, '/admin', 'phone-open-sheet', { then: openSheet(phone) });

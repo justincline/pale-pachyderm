@@ -3,7 +3,7 @@ import type { GameState, HistoryEntry, Player, Settings } from './types';
 export const playerName = (players: Player[], id: string | null) => players.find((p) => p.id === id)?.name ?? '?';
 
 export const giftName = (game: GameState, giftId: string) =>
-  game.gifts[giftId]?.name ?? `gift #${game.gifts[giftId]?.number ?? '?'}`;
+  game.gifts[giftId]?.name ?? 'gift';
 
 const count = (n: number, settings: Settings) =>
   settings.lockAfterSteals === null ? `(steal #${n})` : `(${n}/${settings.lockAfterSteals})`;
@@ -14,7 +14,7 @@ export function describeEntry(entry: HistoryEntry, game: GameState, players: Pla
   const what = (id: string) => giftName(game, id);
   switch (entry.kind) {
     case 'open':
-      return `${who(entry.actor)} opened #${game.gifts[entry.giftId]?.number}: ${what(entry.giftId)}`;
+      return `${who(entry.actor)} opened the ${what(entry.giftId)}`;
     case 'steal':
       return `${who(entry.actor)} stole the ${what(entry.giftId)} from ${who(entry.victim)} ${count(entry.stealCountAfter, game.settings)}${entry.lockedNow ? ' 🔒 Locked!' : ''}`;
     case 'swap':

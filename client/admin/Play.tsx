@@ -5,6 +5,7 @@ import type { Action, BroadcastPayload } from '../../shared/types';
 import Banner from '../components/Banner';
 import CategoryAdd from '../components/CategoryAdd';
 import CategoryChip from '../components/CategoryChip';
+import GiftBox from '../components/GiftBox';
 import GiftCard from '../components/GiftCard';
 import Leaderboard from '../components/Leaderboard';
 import Sheet from '../components/Sheet';
@@ -17,7 +18,7 @@ function OpenSheet({ data, send, giftId, onSave, onClose }: { data: BroadcastPay
   const [categoryId, setCategoryId] = useState('');
   const ready = name.trim() && categoryId;
   return (
-    <Sheet title={`Open gift #${data.game!.gifts[giftId].number}`} onClose={onClose}>
+    <Sheet title={'Open a gift'} onClose={onClose}>
       <form onSubmit={(e) => { e.preventDefault(); if (ready) onSave({ type: 'OPEN', giftId, name, categoryId }); }}>
         <label>
           What is it?
@@ -109,9 +110,9 @@ export default function Play({ data, send, say }: { data: BroadcastPayload; send
           <h2>Open a gift</h2>
           <div className="wrapped-grid">
             {moves.canOpen.map((id) => (
-              <button type="button" key={id} className="wrapped" data-tone={game.gifts[id].number % 5} disabled={busy} aria-label={`Open gift ${game.gifts[id].number}`}
+              <button type="button" key={id} className="wrapped" disabled={busy} aria-label="Open a gift"
                 onClick={() => setOpening(id)}>
-                <span>{game.gifts[id].number}</span>
+                <GiftBox number={game.gifts[id].number} />
               </button>
             ))}
           </div>

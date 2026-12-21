@@ -48,7 +48,7 @@ export default function HowTo({ data }: { data: BroadcastPayload }) {
           <li>Type how many players there are, tap <strong>Create players</strong>, then fill in the names.</li>
           <li>Tap <strong>Shuffle the order</strong> until you're happy with it, then <strong>Start game</strong>.</li>
         </ol>
-        <p>Number the wrapped gifts 1, 2, 3 and so on to match the screen, one for each player.</p>
+        <p>Put the wrapped gifts out on a table. Whoever opens one picks any of them. The boxes on the screen are only a count of what is left.</p>
       </section>
 
       <section id="play">

@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
 import type { BroadcastPayload } from '../../shared/types';
 import { useFit } from '../display/useFit';
+import GiftBox from './GiftBox';
 import GiftCard from './GiftCard';
 import { columnsFor, stampFor, tiltFor } from './tags';
 
-/** Every gift has its own hook on the twine, in number order; the wrapped ones wait in a pile below. */
+/** Every gift has its own hook on the twine, in a fixed order; the wrapped ones wait in a pile below. */
 export default function TagWall({ data }: { data: BroadcastPayload }) {
   const game = data.game!;
   const moves = data.validMoves!;
@@ -34,7 +35,7 @@ export default function TagWall({ data }: { data: BroadcastPayload }) {
                 <GiftCard key={effect(id) ? game.history.length : id} data={data} giftId={id}
                   off={!!reason && reason !== 'own'} effect={effect(id)} />
               ) : (
-                <span className="peg">{gift.number}</span>
+                <span className="peg" aria-hidden />
               )}
               {gift.locked && <span className="knot" aria-hidden><i /></span>}
               {stamp && <span className="stamp">{stamp}</span>}
@@ -47,10 +48,8 @@ export default function TagWall({ data }: { data: BroadcastPayload }) {
           {wrapped.map((id) => {
             const n = game.gifts[id].number;
             return (
-              <div className="wrapped" data-tone={n % 5} key={id}
-                style={{ rotate: `${((n * 37) % 15) - 7}deg`, translate: `0 ${((n * 13) % 5) * 0.14}em` }}>
-                <span>{n}</span>
-              </div>
+              <GiftBox key={id} number={n} className="in-pile"
+                style={{ rotate: `${(((n * 37) % 7) - 3) / 2}deg` }} />
             );
           })}
         </div>

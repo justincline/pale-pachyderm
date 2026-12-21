@@ -47,12 +47,12 @@ export default function Menu({ data, send }: { data: BroadcastPayload; send: Sen
     title = 'Edit a gift';
     body = opened.map((id) => (
       <button type="button" key={id} className="wide" onClick={() => setView({ giftId: id })}>
-        #{game.gifts[id].number} {iconFor(data.categories, game.gifts[id].categoryId)} {giftName(game, id)}
+        {iconFor(data.categories, game.gifts[id].categoryId)} {giftName(game, id)}
       </button>
     ));
   } else if (view && typeof view === 'object') {
     const gift = game.gifts[view.giftId];
-    title = `Edit gift #${gift.number}`;
+    title = 'Edit a gift';
     body = gift.opened && (
       <form onSubmit={async (e) => {
         e.preventDefault();

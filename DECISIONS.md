@@ -7,7 +7,7 @@ Choices made where PLAN.md was silent or ambiguous.
 - `END_GAME` works in the main phase and redemption, not once finished. Whoops reverses it.
 - Refusal reason when several apply: own, then locked, then no steal-back, then steal limit.
 - The steal limit does not apply to the redemption swap.
-- After an early end, wrapped gifts count as Untouched and show as "#N, still wrapped". Players without a gift show "No gift".
+- After an early end, wrapped gifts count as Untouched and show as "A wrapped gift". Players without a gift show "No gift".
 - Tied winners are listed in turn order (gifts in number order). An empty Untouched list shows "None!" rather than "Nobody!".
 - `history` has `swap`, `keep`, `skip` and `end` entries as well as `open` and `steal`.
 
@@ -93,3 +93,5 @@ Choices the redesign plan left open:
 
 ## Name
 - The app is called Pale Pachyderm (PLAN.md calls it White Elephant Manager). "White elephant" still names the game itself.
+
+- Gifts keep a number inside the app (order, and which colours and shape a box gets), but it is never shown. Players choose from a table, so nothing needs matching.
